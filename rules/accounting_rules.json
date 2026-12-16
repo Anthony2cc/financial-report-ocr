@@ -1,0 +1,2501 @@
+{
+  "version": 4,
+  "tolerance_yuan": "0.01",
+  "missing_value_policy": {
+    "zero_reasons": [
+      "blank",
+      "dash"
+    ],
+      "description": "仅对已列示、已确认单位的科目空白/横线派生零；原值和原文不改变，无法识别的金额绝不视为零。"
+  },
+  "display_labels": {
+    "consolidated": "合并",
+    "parent": "母公司",
+    "standalone": "单体",
+    "current": "本期/期末",
+    "prior": "上期/期初",
+    "balance_sheet": "资产负债表",
+    "income_statement": "利润表",
+    "cash_flow": "现金流量表",
+    "equity_changes": "所有者权益变动表",
+    "cash_flow_supplement": "现金流量补充资料"
+  },
+  "normalization": [
+    {
+      "pattern": "\\s+",
+      "replacement": ""
+    },
+    {
+      "pattern": "^[△▲☆★*＊#]+",
+      "replacement": ""
+    },
+    {
+      "pattern": "^[、.．・·,，]+",
+      "replacement": ""
+    },
+    {
+      "pattern": "^(?:[一二三四五六七八九十百]+[、.．]|\\([一二三四五六七八九十百0-9]+\\)|\\d+[、.．)]|\\d+(?!\\d|年))+",
+      "replacement": ""
+    },
+    {
+      "pattern": "[/／][（(][^()（）]{1,12}[）)]|[（(][^()（）]{1,12}[）)][/／]",
+      "replacement": ""
+    },
+    {
+      "pattern": "\\([^()]*\\)",
+      "replacement": ""
+    },
+    {
+      "pattern": "^(?:加|减|其中|其巾|共中)[:：]?",
+      "replacement": ""
+    },
+    {
+      "pattern": "所收到",
+      "replacement": "收到"
+    },
+    {
+      "pattern": "所支付",
+      "replacement": "支付"
+    },
+    {
+      "pattern": "所收回",
+      "replacement": "收回"
+    },
+    {
+      "pattern": "收到的其他与",
+      "replacement": "收到其他与"
+    },
+    {
+      "pattern": "支付的其他与",
+      "replacement": "支付其他与"
+    },
+    {
+      "pattern": "所有者投入普通股",
+      "replacement": "所有者投入的普通股"
+    },
+    {
+      "pattern": "股东投入普通股",
+      "replacement": "股东投入的普通股"
+    },
+    {
+      "pattern": "其他权益工具持有者投入的资本",
+      "replacement": "其他权益工具持有者投入资本"
+    },
+    {
+      "pattern": "股份支付计入所有者权益金额",
+      "replacement": "股份支付计入所有者权益的金额"
+    },
+    {
+      "pattern": "股份支付计入股东权益金额",
+      "replacement": "股份支付计入股东权益的金额"
+    },
+    {
+      "pattern": "[:：]$",
+      "replacement": ""
+    }
+  ],
+  "subjects": {
+    "current_assets_section": [
+      "流动资产"
+    ],
+    "noncurrent_assets_section": [
+      "非流动资产"
+    ],
+    "current_liabilities_section": [
+      "流动负债"
+    ],
+    "noncurrent_liabilities_section": [
+      "非流动负债",
+      "长期负债"
+    ],
+    "equity_section": [
+      "所有者权益",
+      "股东权益"
+    ],
+    "current_assets_total": [
+      "流动资产合计"
+    ],
+    "noncurrent_assets_total": [
+      "非流动资产合计"
+    ],
+    "assets_total": [
+      "资产总计",
+      "资产合计",
+      "资产总额"
+    ],
+    "current_liabilities_total": [
+      "流动负债合计"
+    ],
+    "noncurrent_liabilities_total": [
+      "非流动负债合计",
+      "长期负债合计"
+    ],
+    "liabilities_total": [
+      "负债合计",
+      "负债总计",
+      "负债总额"
+    ],
+    "equity_total": [
+      "所有者权益合计",
+      "股东权益合计",
+      "所有者权益总计",
+      "股东权益总计",
+      "所有者权益(或股东权益)合计",
+      "所有者权益(或股东权益)总计"
+    ],
+    "equity_parent_total": [
+      "归属于母公司所有者权益合计",
+      "归属于母公司股东权益合计",
+      "归属于母公司的所有者权益合计",
+      "归属于母公司的股东权益合计",
+      "归属母公司所有者权益合计",
+      "归属母公司股东权益合计",
+      "归属于母公司所有者权益小计",
+      "归属于母公司股东权益小计",
+      "归属于母公司所有者权益总计",
+      "归属于母公司股东权益总计",
+      "归属于母公司所有者权益(或股东权益)合计",
+      "归属于母公司所有者权益(或股东权益)总计",
+      "归属于母公司所有者的权益合计",
+      "归属于母公司股东的权益合计"
+    ],
+    "liabilities_equity_total": [
+      "负债和所有者权益总计",
+      "负债及所有者权益总计",
+      "负债和股东权益总计",
+      "负债及股东权益总计",
+      "负债和所有者权益合计",
+      "负债及所有者权益合计",
+      "负债和股东权益合计",
+      "负债及股东权益合计",
+      "负债和所有者权益总额",
+      "负债及所有者权益总额",
+      "负债和所有者权益(或股东权益)合计",
+      "负债和所有者权益(或股东权益)总计",
+      "负债和权益总计",
+      "负债及权益总计",
+      "负债与所有者权益总计",
+      "负债与股东权益总计"
+    ],
+    "other_receivables": [
+      "其他应收款"
+    ],
+    "receivable_dividend": [
+      "应收股利"
+    ],
+    "receivable_interest": [
+      "应收利息"
+    ],
+    "inventory": [
+      "存货"
+    ],
+    "raw_materials": [
+      "原材料"
+    ],
+    "finished_goods": [
+      "库存商品",
+      "产成品"
+    ],
+    "noncurrent_assets_other": [
+      "其他非流动资产"
+    ],
+    "special_reserve_goods": [
+      "特准储备物资"
+    ],
+    "employee_payable": [
+      "应付职工薪酬"
+    ],
+    "payable_wages": [
+      "应付工资"
+    ],
+    "payable_welfare": [
+      "应付福利费"
+    ],
+    "taxes_payable": [
+      "应交税费"
+    ],
+    "taxes_due": [
+      "应交税金"
+    ],
+    "other_payables": [
+      "其他应付款"
+    ],
+    "payable_dividend": [
+      "应付股利"
+    ],
+    "bonds_payable": [
+      "应付债券"
+    ],
+    "preferred_stock": [
+      "优先股"
+    ],
+    "perpetual_bonds": [
+      "永续债"
+    ],
+    "other_equity_tools": [
+      "其他权益工具"
+    ],
+    "other_comprehensive_income": [
+      "其他综合收益"
+    ],
+    "fx_translation": [
+      "外币报表折算差额",
+      "外币财务报表折算差额"
+    ],
+    "surplus_reserve": [
+      "盈余公积"
+    ],
+    "statutory_reserve": [
+      "法定公积金"
+    ],
+    "discretionary_reserve": [
+      "任意公积金"
+    ],
+    "noncurrent_liabilities_other": [
+      "其他非流动负债"
+    ],
+    "special_reserve_funds": [
+      "特准储备基金"
+    ],
+    "capital": [
+      "实收资本",
+      "股本"
+    ],
+    "capital_reserve": [
+      "资本公积"
+    ],
+    "treasury_stock": [
+      "库存股"
+    ],
+    "special_reserve": [
+      "专项储备"
+    ],
+    "risk_reserve": [
+      "一般风险准备"
+    ],
+    "retained_earnings": [
+      "未分配利润",
+      "累计亏损"
+    ],
+    "other_equity": [
+      "其他权益"
+    ],
+    "minority_equity": [
+      "少数股东权益"
+    ],
+    "parent_subtotal": [
+      "小计",
+      "归属于母公司所有者权益",
+      "归属于母公司股东权益"
+    ],
+    "revenue_total": [
+      "营业总收入"
+    ],
+    "revenue": [
+      "营业收入",
+      "主营业务收入"
+    ],
+    "other_business_revenue": [
+      "其他业务收入"
+    ],
+    "cost_total": [
+      "营业总成本"
+    ],
+    "cost": [
+      "营业成本",
+      "主营业务成本"
+    ],
+    "other_business_cost": [
+      "其他业务成本"
+    ],
+    "taxes_surcharges": [
+      "税金及附加",
+      "营业税金及附加",
+      "主营业务税金及附加"
+    ],
+    "selling_expenses": [
+      "销售费用",
+      "营业费用"
+    ],
+    "admin_expenses": [
+      "管理费用"
+    ],
+    "rd_expenses": [
+      "研发费用"
+    ],
+    "finance_expenses": [
+      "财务费用"
+    ],
+    "finance_income": [
+      "财务收入",
+      "财务净收入",
+      "财务收益"
+    ],
+    "finance_interest_expenses": [
+      "利息费用"
+    ],
+    "interest_income": [
+      "利息收入"
+    ],
+    "interest_expenses": [
+      "利息支出"
+    ],
+    "fx_loss": [
+      "汇兑净损失",
+      "汇兑损失"
+    ],
+    "other_income": [
+      "其他收益"
+    ],
+    "investment_income": [
+      "投资收益",
+      "投资损失"
+    ],
+    "investment_associate": [
+      "对联营企业和合营企业的投资收益"
+    ],
+    "hedge_income": [
+      "净敞口套期收益",
+      "净敞口套期损失"
+    ],
+    "fair_value_income": [
+      "公允价值变动收益",
+      "公允价值变动损失"
+    ],
+    "credit_loss": [
+      "信用减值损失",
+      "信用减值损失转回",
+      "信用减值转回"
+    ],
+    "impairment_loss": [
+      "资产减值损失",
+      "资产减值损失转回",
+      "资产减值转回"
+    ],
+    "disposal_income": [
+      "资产处置收益",
+      "资产处置损失"
+    ],
+    "operating_profit": [
+      "营业利润",
+      "营业亏损"
+    ],
+    "nonoperating_income": [
+      "营业外收入"
+    ],
+    "nonoperating_expenses": [
+      "营业外支出"
+    ],
+    "profit_total": [
+      "利润总额",
+      "亏损总额"
+    ],
+    "income_tax": [
+      "所得税费用",
+      "所得税"
+    ],
+    "net_profit": [
+      "净利润",
+      "净亏损"
+    ],
+    "net_profit_parent": [
+      "归属于母公司所有者的净利润",
+      "归属于母公司股东的净利润",
+      "归属于母公司所有者的净亏损",
+      "归属于母公司股东的净亏损"
+    ],
+    "minority_profit": [
+      "少数股东损益"
+    ],
+    "oci_net": [
+      "其他综合收益的税后净额"
+    ],
+    "comprehensive_income": [
+      "综合收益总额",
+      "综合亏损总额"
+    ],
+    "comprehensive_income_parent": [
+      "归属于母公司所有者的综合收益总额",
+      "归属于母公司所有者的综合收益",
+      "归属于母公司所有者的综合亏损",
+      "归属于母公司所有者的综合亏损总额"
+    ],
+    "comprehensive_income_minority": [
+      "归属于少数股东的综合收益总额",
+      "归属于少数股东的综合收益",
+      "归属于少数股东的综合亏损",
+      "归属于少数股东的综合亏损总额"
+    ],
+    "operating_section": [
+      "经营活动产生的现金流量",
+      "经营活动中产生的现金流量",
+      "经营活动使用的现金流量",
+      "经营活动产生/(使用)的现金流量",
+      "经营活动产生（使用）的现金流量"
+    ],
+    "investing_section": [
+      "投资活动产生的现金流量",
+      "投资活动使用的现金流量",
+      "投资活动产生/(使用)的现金流量",
+      "投资活动产生（使用）的现金流量"
+    ],
+    "financing_section": [
+      "筹资活动产生的现金流量",
+      "筹资活动使用的现金流量",
+      "筹资活动产生/(使用)的现金流量",
+      "筹资活动产生（使用）的现金流量"
+    ],
+    "operating_inflow": [
+      "经营活动现金流入小计"
+    ],
+    "operating_outflow": [
+      "经营活动现金流出小计"
+    ],
+    "operating_net": [
+      "经营活动产生的现金流量净额",
+      "经营活动使用的现金流量净额",
+      "经营活动产生/(使用)的现金流量净额",
+      "经营活动产生（使用）的现金流量净额"
+    ],
+    "investing_inflow": [
+      "投资活动现金流入小计"
+    ],
+    "investing_outflow": [
+      "投资活动现金流出小计"
+    ],
+    "investing_net": [
+      "投资活动产生的现金流量净额",
+      "投资活动使用的现金流量净额",
+      "投资活动产生/(使用)的现金流量净额",
+      "投资活动产生（使用）的现金流量净额"
+    ],
+    "financing_inflow": [
+      "筹资活动现金流入小计"
+    ],
+    "financing_outflow": [
+      "筹资活动现金流出小计"
+    ],
+    "financing_net": [
+      "筹资活动产生的现金流量净额",
+      "筹资活动使用的现金流量净额",
+      "筹资活动产生/(使用)的现金流量净额",
+      "筹资活动产生（使用）的现金流量净额"
+    ],
+    "fx_cash": [
+      "汇率变动对现金及现金等价物的影响",
+      "汇率变动对现金的影响"
+    ],
+    "cash_increase": [
+      "现金及现金等价物净增加/(减少)",
+      "现金及现金等价物净增加",
+      "现金及现金等价物净增加额",
+      "现金和现金等价物净增加额",
+      "现金及现金等价物净增加/(减少)额",
+      "现金及现金等价物净增加（减少）额",
+      "现金的净增加额",
+      "现金净增加额"
+    ],
+    "cash_opening": [
+      "期初现金及现金等价物余额",
+      "期初现金和现金等价物",
+      "期初现金和现金等价物余额",
+      "现金及现金等价物期初余额",
+      "现金和现金等价物期初余额",
+      "年初现金及现金等价物余额",
+      "现金及现金等价物年初余额"
+    ],
+    "cash_ending": [
+      "期末现金及现金等价物余额",
+      "期末现金和现金等价物",
+      "现金及现金等价物期末余额",
+      "年末现金及现金等价物余额",
+      "现金及现金等价物年末余额",
+      "期末现金和现金等价物余额",
+      "年末现金和现金等价物余额"
+    ],
+    "cash_only_ending": [
+      "现金及现金等价物的年末余额",
+      "现金及现金等价物的期末余额",
+      "现金的期末余额",
+      "现金的年末余额",
+      "现金期末余额",
+      "现金年末余额"
+    ],
+    "cash_only_opening": [
+      "现金及现金等价物的年初余额",
+      "现金及现金等价物的期初余额",
+      "现金的期初余额",
+      "现金的年初余额",
+      "现金期初余额",
+      "现金年初余额",
+      "减:现金的上年年末余额",
+      "现金的上年年末余额"
+    ],
+    "cash_equivalents_ending": [
+      "现金等价物的期末余额",
+      "现金等价物的年末余额",
+      "现金等价物期末余额",
+      "现金等价物年末余额"
+    ],
+    "cash_equivalents_opening": [
+      "现金等价物的期初余额",
+      "现金等价物的年初余额",
+      "现金等价物期初余额",
+      "现金等价物年初余额"
+    ],
+    "cash_only": [
+      "现金"
+    ],
+    "cash_equivalents": [
+      "现金等价物"
+    ],
+    "previous_year_end": [
+      "上年年末余额",
+      "上期期末余额",
+      "上年期末余额",
+      "一、上年期末余额",
+      "一、上年年末余额"
+    ],
+    "year_opening": [
+      "本年年初余额",
+      "本期期初余额",
+      "本年期初余额",
+      "二、本年期初余额",
+      "二、本年年初余额"
+    ],
+    "year_change": [
+      "本年增减变动金额",
+      "本期增减变动金额",
+      "本年增减变动金额(减少以\"-\"号列示)",
+      "本年增减变动金额(减少以\"-\"号填列)",
+      "本期增减变动金额(减少以\"-\"号填列)",
+      "本年增减变动金额(减少\"-\"号填)"
+    ],
+    "year_ending": [
+      "本年年末余额",
+      "本期期末余额",
+      "本年期末余额"
+    ],
+    "indirect_start": [
+      "将净亏损调节为经营活动现金流量",
+      "将净利润调节为经营活动现金流量"
+    ],
+    "cash_change_start": [
+      "现金及现金等价物净变动情况",
+      "现金净变动情况"
+    ],
+    "commission_income": [
+      "手续费及佣金收入"
+    ],
+    "commission_expenses": [
+      "手续费及佣金支出"
+    ],
+    "insurance_income": [
+      "已赚保费",
+      "保险服务收入"
+    ],
+    "insurance_expenses": [
+      "保险服务费用"
+    ],
+    "surrender_payments": [
+      "退保金"
+    ],
+    "claims_expenses": [
+      "赔付支出净额"
+    ],
+    "insurance_reserve": [
+      "提取保险责任准备金净额"
+    ],
+    "policy_dividend": [
+      "保单红利支出"
+    ],
+    "reinsurance_expenses": [
+      "分保费用"
+    ],
+    "amortized_asset_derecognition_income": [
+      "以摊余成本计量的金融资产终止确认收益"
+    ],
+    "exchange_income": [
+      "汇兑收益",
+      "汇总收益"
+    ],
+    "reinsurance_premium_allocation": [
+      "分出保费的分摊"
+    ],
+    "reinsurance_service_recovery": [
+      "摊回保险服务费用"
+    ],
+    "insurance_finance_expenses": [
+      "承保财务损失"
+    ],
+    "reinsurance_finance_income": [
+      "分出再保险财务收益"
+    ],
+    "购买商品、接受劳务支付的现金": [
+      "购买商品、接收劳务支付的现金"
+    ],
+    "minority_interest_purchase": [
+      "购买少数股东股权"
+    ],
+    "fixed_asset_original": [
+      "固定资产原价"
+    ],
+    "accumulated_depreciation": [
+      "累计折旧"
+    ],
+    "fixed_asset_impairment": [
+      "固定资产减值准备"
+    ],
+    "capital_state": [
+      "国家资本"
+    ],
+    "capital_state_legal": [
+      "国有法人资本"
+    ],
+    "capital_collective": [
+      "集体资本"
+    ],
+    "capital_private": [
+      "民营资本"
+    ],
+    "capital_foreign": [
+      "外商资本"
+    ],
+    "capital_net": [
+      "实收资本净额",
+      "实收资本(或股本)净额",
+      "股本净额"
+    ],
+    "fixed_assets": [
+      "固定资产",
+      "固定资产净额"
+    ],
+    "main_business_profit": [
+      "主营业务利润"
+    ],
+    "long_term_investment_total": [
+      "长期投资合计"
+    ],
+    "fixed_assets_total": [
+      "固定资产合计"
+    ],
+    "intangible_other_assets_total": [
+      "无形资产及其他资产合计"
+    ],
+    "deferred_tax_asset": [
+      "递延税款借项"
+    ],
+    "cash_inflow_subtotal": [
+      "现金流入小计"
+    ],
+    "cash_outflow_subtotal": [
+      "现金流出小计"
+    ],
+    "other_business_profit": [
+      "其他业务利润"
+    ],
+    "subsidy_income": [
+      "补贴收入"
+    ],
+    "data_resources": [
+      "数据资源"
+    ],
+    "owner_capital_change": [
+      "所有者投入和减少资本",
+      "股东投入和减少资本"
+    ],
+    "share_based_equity": [
+      "股份支付计入所有者权益的金额",
+      "股份支付计入股东权益的金额"
+    ],
+    "equity_internal_transfer": [
+      "所有者权益内部结转",
+      "股东权益内部结转"
+    ],
+    "other_operating_cash_received": [
+      "收到其他与经营活动有关的现金",
+      "收到的其他与经营活动有关的现金"
+    ],
+    "other_operating_cash_paid": [
+      "支付其他与经营活动有关的现金",
+      "支付的其他与经营活动有关的现金"
+    ],
+    "other_investing_cash_received": [
+      "收到其他与投资活动有关的现金",
+      "收到的其他与投资活动有关的现金"
+    ],
+    "other_investing_cash_paid": [
+      "支付其他与投资活动有关的现金",
+      "支付的其他与投资活动有关的现金"
+    ],
+    "other_financing_cash_received": [
+      "收到其他与筹资活动有关的现金",
+      "收到的其他与筹资活动有关的现金"
+    ],
+    "other_financing_cash_paid": [
+      "支付其他与筹资活动有关的现金",
+      "支付的其他与筹资活动有关的现金"
+    ],
+    "receivables_and_contract_assets": [
+      "应收账款及合同资产",
+      "应收账款和合同资产"
+    ],
+    "fixed_assets_and_construction": [
+      "固定资产及在建工程",
+      "固定资产和在建工程"
+    ],
+    "construction_and_materials": [
+      "在建工程及工程物资",
+      "在建工程和工程物资"
+    ],
+    "longterm_and_special_payables": [
+      "长期应付款及专项应付款",
+      "长期应付款和专项应付款"
+    ],
+    "interest_and_dividend_receivable": [
+      "应收利息及应收股利",
+      "应收利息和应收股利"
+    ],
+    "interest_and_dividend_payable": [
+      "应付利息及应付股利",
+      "应付利息和应付股利"
+    ],
+    "inventory_and_contract_assets": [
+      "存货及合同资产",
+      "存货和合同资产"
+    ],
+    "longterm_and_lease_payables": [
+      "长期应付款及租赁负债",
+      "长期应付款和租赁负债"
+    ],
+    "rou_and_other_noncurrent_assets": [
+      "使用权资产及其他非流动资产",
+      "使用权资产和其他非流动资产"
+    ]
+  },
+  "row_signs": [
+    {
+      "pattern": "^[\\s△▲☆★*＊#]*[(（]?\\s*(?:[减減][:：∶]?)?\\s*库存股",
+      "coefficient": -1,
+      "magnitude": true
+    },
+    {
+      "pattern": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減][:：∶]?",
+      "coefficient": -1
+    },
+    {
+      "pattern": "^[\\s△▲☆★*＊#]*库存股",
+      "coefficient": -1
+    },
+    {
+      "pattern": "[(（]\\s*减项\\s*[)）]\\s*$",
+      "coefficient": -1
+    }
+  ],
+  "sign_conventions": {
+    "income_loss": {
+      "default": -1,
+      "cases": [
+        {
+          "pattern": "损失以[“\"\\s]*[-−－][”\"\\s]*号填列",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以[^0-9A-Za-z\\u4e00-\\u9fff]{0,3}[-−－—–‐‑_一][^0-9A-Za-z\\u4e00-\\u9fff]{0,3}号?(?:填列|表示|列示)",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以负[数号]",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "转回[/／][（(](?:计提|损失)[）)]|[（(](?:计提|损失)[）)][/／]转回",
+          "coefficient": 1
+        },
+        {
+          "pattern": "(?:减值)?损失转回|减值转回",
+          "coefficient": 1
+        },
+        {
+          "pattern": "^\\s*加[:：]",
+          "coefficient": 1
+        }
+      ],
+      "on_conflict": "block"
+    },
+    "signed_adjustment": {
+      "default": 1,
+      "cases": []
+    },
+    "expense_to_profit": {
+      "opposite_of": "cost_subtotal"
+    },
+    "gain_or_loss_to_profit": {
+      "default": 1,
+      "cases": [
+        {
+          "pattern": "损失以[“\"\\s]*[-−－][”\"\\s]*号填列",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以[^0-9A-Za-z\\u4e00-\\u9fff]{0,3}[-−－—–‐‑_一][^0-9A-Za-z\\u4e00-\\u9fff]{0,3}号?(?:填列|表示|列示)",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以负[数号]",
+          "coefficient": 1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "(?:投资|公允价值变动|资产处置|净敞口套期|汇兑(?:净)?)损失",
+          "coefficient": -1
+        }
+      ],
+      "on_conflict": "block"
+    },
+    "insurance_loss_to_cost": {
+      "default": 1,
+      "cases": [
+        {
+          "pattern": "损失以[“\"\\s]*[-−－][”\"\\s]*号填列",
+          "coefficient": -1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以[^0-9A-Za-z\\u4e00-\\u9fff]{0,3}[-−－—–‐‑_一][^0-9A-Za-z\\u4e00-\\u9fff]{0,3}号?(?:填列|表示|列示)",
+          "coefficient": -1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        },
+        {
+          "pattern": "损失以负[数号]",
+          "coefficient": -1,
+          "conflicts_with": "^[\\s△▲☆★*＊#]*[(（]?\\s*[减減]\\s*[:：∶;；]"
+        }
+      ],
+      "on_conflict": "block"
+    },
+    "recovery_to_cost": {
+      "default": -1,
+      "cases": [
+        {
+          "pattern": "(?:收益|摊回(?:保险服务费用)?)(?:以|为)[^0-9A-Za-z\\u4e00-\\u9fff]{0,3}(?:[-−－—–‐‑_一]|负[数号])",
+          "coefficient": 1
+        }
+      ]
+    },
+    "cost_subtotal": {
+      "default": 1,
+      "cases": [],
+      "subject_modes": {
+        "reinsurance_service_recovery": "recovery_to_cost",
+        "reinsurance_finance_income": "recovery_to_cost",
+        "insurance_finance_expenses": "insurance_loss_to_cost"
+      }
+    }
+  },
+  "detail_children": {
+    "balance_sheet": {
+      "other_receivables": [
+        "receivable_dividend",
+        "receivable_interest"
+      ],
+      "inventory": [
+        "raw_materials",
+        "finished_goods",
+        "data_resources",
+        "消耗性生物资产",
+        "开发产品",
+        "开发成本"
+      ],
+      "noncurrent_assets_other": [
+        "special_reserve_goods"
+      ],
+      "employee_payable": [
+        "payable_wages",
+        "payable_welfare"
+      ],
+      "taxes_payable": [
+        "taxes_due"
+      ],
+      "other_payables": [
+        "payable_dividend"
+      ],
+      "bonds_payable": [
+        "preferred_stock",
+        "perpetual_bonds"
+      ],
+      "other_equity_tools": [
+        "preferred_stock",
+        "perpetual_bonds"
+      ],
+      "other_comprehensive_income": [
+        "fx_translation"
+      ],
+      "surplus_reserve": [
+        "statutory_reserve",
+        "discretionary_reserve",
+        "储备基金",
+        "企业发展基金",
+        "利润归还投资"
+      ],
+      "noncurrent_liabilities_other": [
+        "special_reserve_funds"
+      ],
+      "fixed_assets": [
+        "fixed_asset_original",
+        "accumulated_depreciation",
+        "fixed_asset_impairment"
+      ],
+      "capital": [
+        "capital_state",
+        "capital_state_legal",
+        "capital_collective",
+        "capital_private",
+        "capital_foreign",
+        "capital_net"
+      ],
+      "无形资产": [
+        "data_resources"
+      ],
+      "开发支出": [
+        "data_resources"
+      ],
+      "receivables_and_contract_assets": [
+        "应收账款",
+        "合同资产"
+      ],
+      "fixed_assets_and_construction": [
+        "fixed_assets",
+        "在建工程"
+      ],
+      "construction_and_materials": [
+        "在建工程",
+        "工程物资"
+      ],
+      "longterm_and_special_payables": [
+        "长期应付款",
+        "专项应付款"
+      ],
+      "interest_and_dividend_receivable": [
+        "receivable_interest",
+        "receivable_dividend"
+      ],
+      "interest_and_dividend_payable": [
+        "应付利息",
+        "payable_dividend"
+      ],
+      "inventory_and_contract_assets": [
+        "inventory",
+        "合同资产"
+      ],
+      "longterm_and_lease_payables": [
+        "长期应付款",
+        "租赁负债"
+      ],
+      "rou_and_other_noncurrent_assets": [
+        "使用权资产",
+        "noncurrent_assets_other"
+      ],
+      "其他流动资产": [
+        "待抵扣进项税额",
+        "待认证进项税额",
+        "增值税留抵税额",
+        "预缴税费"
+      ]
+    },
+    "income_statement": {
+      "revenue": [
+        "other_business_revenue"
+      ],
+      "cost": [
+        "other_business_cost"
+      ]
+    }
+  },
+  "equity_components": {
+    "capital": {
+      "aliases": [
+        "capital"
+      ],
+      "coefficient": 1
+    },
+    "other_equity_tools": {
+      "aliases": [
+        "other_equity_tools"
+      ],
+      "coefficient": 1,
+      "allow_split": true,
+      "requires_path": [
+        "other_equity_tools"
+      ],
+      "split_aliases": [
+        "preferred_stock",
+        "perpetual_bonds",
+        "其他"
+      ]
+    },
+    "capital_reserve": {
+      "aliases": [
+        "capital_reserve"
+      ],
+      "coefficient": 1
+    },
+    "treasury_stock": {
+      "aliases": [
+        "treasury_stock"
+      ],
+      "coefficient": -1
+    },
+    "other_comprehensive_income": {
+      "aliases": [
+        "other_comprehensive_income"
+      ],
+      "coefficient": 1
+    },
+    "special_reserve": {
+      "aliases": [
+        "special_reserve"
+      ],
+      "coefficient": 1
+    },
+    "surplus_reserve": {
+      "aliases": [
+        "surplus_reserve"
+      ],
+      "coefficient": 1
+    },
+    "risk_reserve": {
+      "aliases": [
+        "risk_reserve"
+      ],
+      "coefficient": 1
+    },
+    "retained_earnings": {
+      "aliases": [
+        "retained_earnings"
+      ],
+      "coefficient": 1
+    },
+    "other_equity": {
+      "aliases": [
+        "其他"
+      ],
+      "coefficient": 1
+    },
+    "minority_equity": {
+      "aliases": [
+        "minority_equity"
+      ],
+      "coefficient": 1
+    },
+    "equity_total": {
+      "aliases": [
+        "equity_total"
+      ],
+      "coefficient": 1
+    },
+    "parent_subtotal": {
+      "aliases": [
+        "parent_subtotal",
+        "归属于母公司所有者权益小计",
+        "归属于母公司所有者权益",
+        "归属于母公司股东权益小计",
+        "归属于母公司股东权益"
+      ],
+      "coefficient": 1
+    }
+  },
+  "rules": [
+    {
+      "id": "bs.current_assets_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "流动资产明细加总 = 流动资产合计",
+      "start": "current_assets_section",
+      "end": "current_assets_total",
+      "target": "current_assets_total",
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "source_lane": true
+    },
+    {
+      "id": "bs.noncurrent_assets_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "非流动资产明细加总 = 非流动资产合计",
+      "start": "noncurrent_assets_section",
+      "end": "noncurrent_assets_total",
+      "target": "noncurrent_assets_total",
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "source_lane": true,
+      "optional_target": true
+    },
+    {
+      "id": "bs.current_liabilities_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "流动负债明细加总 = 流动负债合计",
+      "start": "current_liabilities_section",
+      "end": "current_liabilities_total",
+      "target": "current_liabilities_total",
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "source_lane": true
+    },
+    {
+      "id": "bs.noncurrent_liabilities_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "非流动负债明细加总 = 非流动负债合计",
+      "start": "noncurrent_liabilities_section",
+      "end": "noncurrent_liabilities_total",
+      "target": "noncurrent_liabilities_total",
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "source_lane": true
+    },
+    {
+      "id": "bs.assets_total",
+      "kind": "balance_sheet",
+      "type": "linear",
+      "description": "流动资产合计 + 非流动资产合计 = 资产总计",
+      "target": "assets_total",
+      "terms": [
+        {
+          "subject": "current_assets_total",
+          "coefficient": 1
+        },
+        {
+          "subject": "noncurrent_assets_total",
+          "coefficient": 1,
+          "optional": true,
+          "fallback_sum": [
+            "long_term_investment_total",
+            "fixed_assets_total",
+            "intangible_other_assets_total",
+            "deferred_tax_asset"
+          ],
+          "required_fallback": [
+            "long_term_investment_total",
+            "fixed_assets_total",
+            "intangible_other_assets_total",
+            "deferred_tax_asset"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs.liabilities_total",
+      "kind": "balance_sheet",
+      "type": "linear",
+      "description": "流动负债合计 + 非流动负债合计 = 负债合计",
+      "target": "liabilities_total",
+      "terms": [
+        {
+          "subject": "current_liabilities_total",
+          "coefficient": 1
+        },
+        {
+          "subject": "noncurrent_liabilities_total",
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "bs.parent_equity_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "归母权益明细加总 = 归属于母公司所有者权益合计",
+      "start": "equity_section",
+      "end": "equity_parent_total",
+      "target": "equity_parent_total",
+      "optional_target": true,
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "source_lane": true
+    },
+    {
+      "id": "bs.equity_details",
+      "kind": "balance_sheet",
+      "type": "section_sum",
+      "description": "权益明细（减库存股）+ 少数股东权益 = 所有者权益合计",
+      "start": "equity_section",
+      "end": "equity_total",
+      "target": "equity_total",
+      "tree": "balance_sheet",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "exclude_subjects": [
+        "equity_parent_total"
+      ],
+      "source_lane": true
+    },
+    {
+      "id": "bs.liabilities_equity",
+      "kind": "balance_sheet",
+      "type": "linear",
+      "description": "负债合计 + 所有者权益合计 = 负债和所有者权益总计",
+      "target": "liabilities_equity_total",
+      "optional_target": true,
+      "terms": [
+        {
+          "subject": "liabilities_total",
+          "coefficient": 1
+        },
+        {
+          "subject": "equity_total",
+          "coefficient": 1
+        }
+      ]
+    },
+    {
+      "id": "bs.identity",
+      "kind": "balance_sheet",
+      "type": "linear",
+      "description": "资产总计 = 负债和所有者权益总计（未列示时负债 + 权益）",
+      "target": "assets_total",
+      "terms": [
+        {
+          "subject": "liabilities_equity_total",
+          "coefficient": 1,
+          "optional": true,
+          "fallback_sum": [
+            "liabilities_total",
+            "equity_total"
+          ],
+          "required_fallback": [
+            "liabilities_total",
+            "equity_total"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income.revenue_details",
+      "kind": "income_statement",
+      "type": "section_sum",
+      "description": "营业各项收入加总 = 营业总收入",
+      "start": "revenue_total",
+      "end": [
+        "cost_total",
+        "cost",
+        "interest_expenses",
+        "insurance_expenses",
+        "commission_expenses"
+      ],
+      "target": "revenue_total",
+      "optional_target": true,
+      "optional_details": true,
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "tree": "income_statement",
+      "leading_subtotal_children": [
+        "revenue",
+        "interest_income",
+        "insurance_income",
+        "commission_income"
+      ]
+    },
+    {
+      "id": "income.cost_details",
+      "kind": "income_statement",
+      "type": "section_sum",
+      "description": "营业各项成本费用税金加总 = 营业总成本",
+      "start": "cost_total",
+      "end": [
+        "amortized_asset_derecognition_income",
+        "exchange_income",
+        "other_income",
+        "investment_income",
+        "hedge_income",
+        "fair_value_income",
+        "credit_loss",
+        "impairment_loss",
+        "disposal_income",
+        "finance_income",
+        "operating_profit",
+        "fx_loss"
+      ],
+      "target": "cost_total",
+      "optional_target": true,
+      "tree": "income_statement",
+      "sign_mode": "cost_subtotal",
+      "end_exclude_context_children": true,
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "leading_subtotal_children": [
+        "cost",
+        "interest_expenses",
+        "commission_expenses",
+        "insurance_expenses",
+        "surrender_payments",
+        "claims_expenses",
+        "insurance_reserve",
+        "policy_dividend",
+        "reinsurance_expenses",
+        "reinsurance_premium_allocation",
+        "reinsurance_service_recovery",
+        "insurance_finance_expenses",
+        "reinsurance_finance_income",
+        "taxes_surcharges",
+        "selling_expenses",
+        "admin_expenses",
+        "rd_expenses",
+        "finance_expenses"
+      ]
+    },
+    {
+      "id": "income.main_business_profit",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "主营业务收入 - 主营业务成本 - 主营业务税金及附加 = 主营业务利润",
+      "target": "main_business_profit",
+      "optional_target": true,
+      "terms": [
+        {
+          "subject": [
+            "revenue_total",
+            "revenue"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subject": "cost",
+          "coefficient": -1,
+          "sign_mode": "expense_to_profit"
+        },
+        {
+          "subject": "taxes_surcharges",
+          "coefficient": -1,
+          "optional": true,
+          "sign_mode": "expense_to_profit"
+        }
+      ]
+    },
+    {
+      "id": "income.operating_profit",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "营业收入 - 营业成本费用 + 各项收益/损失 = 营业利润",
+      "target": "operating_profit",
+      "terms": [
+        {
+          "subject": [
+            "revenue_total",
+            "revenue"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subject": "cost_total",
+          "coefficient": -1,
+          "optional": true,
+          "fallback_sum": [
+            "cost",
+            "taxes_surcharges",
+            "selling_expenses",
+            "admin_expenses",
+            "rd_expenses",
+            "finance_expenses",
+            "interest_expenses",
+            "reinsurance_premium_allocation",
+            "reinsurance_service_recovery",
+            "insurance_finance_expenses",
+            "reinsurance_finance_income",
+            "commission_expenses",
+            "insurance_expenses",
+            "surrender_payments",
+            "claims_expenses",
+            "insurance_reserve",
+            "policy_dividend",
+            "reinsurance_expenses"
+          ],
+          "fallback_sign_mode": "expense_to_profit",
+          "required_any_fallback": [
+            "cost",
+            "insurance_expenses",
+            "interest_expenses",
+            "commission_expenses"
+          ]
+        },
+        {
+          "subject": "other_income",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "finance_income",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "investment_income",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit"
+        },
+        {
+          "subject": "hedge_income",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit"
+        },
+        {
+          "subject": "fair_value_income",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit"
+        },
+        {
+          "subject": "credit_loss",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "income_loss"
+        },
+        {
+          "subject": "impairment_loss",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "income_loss"
+        },
+        {
+          "subject": "disposal_income",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit"
+        },
+        {
+          "subject": "amortized_asset_derecognition_income",
+          "coefficient": 1,
+          "optional": true,
+          "exclude_if_context_child": true
+        },
+        {
+          "subject": "exchange_income",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit"
+        },
+        {
+          "subject": "other_business_profit",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "subsidy_income",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "fx_loss",
+          "coefficient": 1,
+          "optional": true,
+          "sign_mode": "gain_or_loss_to_profit",
+          "exclude_if_context_child": true
+        }
+      ],
+      "coverage": {
+        "start": [
+          "revenue_total",
+          "revenue"
+        ],
+        "allowed_subjects": [
+          "revenue",
+          "interest_income",
+          "cost_total",
+          "cost",
+          "taxes_surcharges",
+          "selling_expenses",
+          "admin_expenses",
+          "rd_expenses",
+          "finance_expenses",
+          "finance_income",
+          "finance_interest_expenses",
+          "interest_expenses",
+          "fx_loss",
+          "other_income",
+          "investment_income",
+          "investment_associate",
+          "hedge_income",
+          "fair_value_income",
+          "credit_loss",
+          "impairment_loss",
+          "disposal_income",
+          "commission_income",
+          "commission_expenses",
+          "insurance_income",
+          "insurance_expenses",
+          "surrender_payments",
+          "claims_expenses",
+          "insurance_reserve",
+          "policy_dividend",
+          "reinsurance_expenses",
+          "amortized_asset_derecognition_income",
+          "exchange_income",
+          "reinsurance_premium_allocation",
+          "reinsurance_service_recovery",
+          "insurance_finance_expenses",
+          "reinsurance_finance_income",
+          "other_business_profit",
+          "subsidy_income"
+        ],
+        "exclude_raw_patterns": [
+          "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?",
+          "^\\s*(?:[一二三四五六七八九十\\d]+[、.．])?主营业务利润$"
+        ],
+        "tree": "income_statement"
+      }
+    },
+    {
+      "id": "income.profit_total",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "营业利润 + 营业外收入 - 营业外支出 = 利润总额",
+      "target": "profit_total",
+      "terms": [
+        {
+          "subject": "operating_profit",
+          "coefficient": 1
+        },
+        {
+          "subject": "nonoperating_income",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "nonoperating_expenses",
+          "coefficient": -1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "income.net_profit",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "利润总额 - 所得税费用 = 净利润",
+      "target": "net_profit",
+      "terms": [
+        {
+          "subject": "profit_total",
+          "coefficient": 1
+        },
+        {
+          "subject": "income_tax",
+          "coefficient": -1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "income.net_attribution",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "归母净利润 + 少数股东损益 = 净利润",
+      "scopes": [
+        "consolidated"
+      ],
+      "target": "net_profit",
+      "terms": [
+        {
+          "subject": "net_profit_parent",
+          "coefficient": 1
+        },
+        {
+          "subject": "minority_profit",
+          "coefficient": 1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "income.comprehensive",
+      "kind": "income_statement",
+      "type": "linear",
+      "description": "净利润 + 其他综合收益税后净额 = 综合收益总额",
+      "target": "comprehensive_income",
+      "optional_target": true,
+      "terms": [
+        {
+          "subject": "net_profit",
+          "coefficient": 1
+        },
+        {
+          "subject": "oci_net",
+          "coefficient": 1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "cash.operating_inflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "经营活动流入明细加总 = 现金流入小计",
+      "start": "operating_section",
+      "end": [
+        "operating_inflow",
+        "cash_inflow_subtotal"
+      ],
+      "target": "operating_inflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true
+    },
+    {
+      "id": "cash.operating_outflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "经营活动流出明细加总 = 现金流出小计",
+      "start": "operating_inflow",
+      "end": [
+        "operating_outflow",
+        "cash_outflow_subtotal"
+      ],
+      "target": "operating_outflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true,
+      "context_start_section": "operating_section",
+      "context_start_candidates": [
+        "operating_inflow",
+        "cash_inflow_subtotal"
+      ]
+    },
+    {
+      "id": "cash.operating_net",
+      "kind": "cash_flow",
+      "type": "linear",
+      "description": "经营现金流入小计 - 现金流出小计 = 活动现金流量净额",
+      "target": "operating_net",
+      "terms": [
+        {
+          "subject": "operating_inflow",
+          "coefficient": 1,
+          "context": {
+            "section": "operating_section",
+            "candidates": [
+              "cash_inflow_subtotal"
+            ]
+          }
+        },
+        {
+          "subject": "operating_outflow",
+          "coefficient": -1,
+          "context": {
+            "section": "operating_section",
+            "candidates": [
+              "cash_outflow_subtotal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cash.investing_inflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "投资活动流入明细加总 = 现金流入小计",
+      "start": "investing_section",
+      "end": [
+        "investing_inflow",
+        "cash_inflow_subtotal"
+      ],
+      "target": "investing_inflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true
+    },
+    {
+      "id": "cash.investing_outflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "投资活动流出明细加总 = 现金流出小计",
+      "start": "investing_inflow",
+      "end": [
+        "investing_outflow",
+        "cash_outflow_subtotal"
+      ],
+      "target": "investing_outflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true,
+      "context_start_section": "investing_section",
+      "context_start_candidates": [
+        "investing_inflow",
+        "cash_inflow_subtotal"
+      ]
+    },
+    {
+      "id": "cash.investing_net",
+      "kind": "cash_flow",
+      "type": "linear",
+      "description": "投资现金流入小计 - 现金流出小计 = 活动现金流量净额",
+      "target": "investing_net",
+      "terms": [
+        {
+          "subject": "investing_inflow",
+          "coefficient": 1,
+          "context": {
+            "section": "investing_section",
+            "candidates": [
+              "cash_inflow_subtotal"
+            ]
+          }
+        },
+        {
+          "subject": "investing_outflow",
+          "coefficient": -1,
+          "context": {
+            "section": "investing_section",
+            "candidates": [
+              "cash_outflow_subtotal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cash.financing_inflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "筹资活动流入明细加总 = 现金流入小计",
+      "start": "financing_section",
+      "end": [
+        "financing_inflow",
+        "cash_inflow_subtotal"
+      ],
+      "target": "financing_inflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true
+    },
+    {
+      "id": "cash.financing_outflow_details",
+      "kind": "cash_flow",
+      "type": "section_sum",
+      "description": "筹资活动流出明细加总 = 现金流出小计",
+      "start": "financing_inflow",
+      "end": [
+        "financing_outflow",
+        "cash_outflow_subtotal"
+      ],
+      "target": "financing_outflow",
+      "exclude_raw_patterns": [
+        "^[\\s△▲☆★*＊#]*(?:其中|其巾|共中)[:：]?"
+      ],
+      "target_from_boundary": true,
+      "context_start_section": "financing_section",
+      "context_start_candidates": [
+        "financing_inflow",
+        "cash_inflow_subtotal"
+      ]
+    },
+    {
+      "id": "cash.financing_net",
+      "kind": "cash_flow",
+      "type": "linear",
+      "description": "筹资现金流入小计 - 现金流出小计 = 活动现金流量净额",
+      "target": "financing_net",
+      "terms": [
+        {
+          "subject": "financing_inflow",
+          "coefficient": 1,
+          "context": {
+            "section": "financing_section",
+            "candidates": [
+              "cash_inflow_subtotal"
+            ]
+          }
+        },
+        {
+          "subject": "financing_outflow",
+          "coefficient": -1,
+          "context": {
+            "section": "financing_section",
+            "candidates": [
+              "cash_outflow_subtotal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cash.net_increase",
+      "kind": "cash_flow",
+      "type": "linear",
+      "description": "经营 + 投资 + 筹资现金流量净额 + 汇率影响 = 现金净增加额",
+      "target": "cash_increase",
+      "terms": [
+        {
+          "subject": "operating_net",
+          "coefficient": 1
+        },
+        {
+          "subject": "investing_net",
+          "coefficient": 1
+        },
+        {
+          "subject": "financing_net",
+          "coefficient": 1
+        },
+        {
+          "subject": "fx_cash",
+          "coefficient": 1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "cash.ending",
+      "kind": "cash_flow",
+      "type": "linear",
+      "description": "期初现金余额 + 现金净增加额 = 期末现金余额",
+      "target": "cash_ending",
+      "terms": [
+        {
+          "subject": "cash_opening",
+          "coefficient": 1
+        },
+        {
+          "subject": "cash_increase",
+          "coefficient": 1
+        }
+      ],
+      "optional_target": true
+    },
+    {
+      "id": "supplement.indirect",
+      "kind": "cash_flow_supplement",
+      "type": "section_sum",
+      "description": "净利润 + 间接法调节项目 = 经营活动现金流量净额",
+      "subtype": "indirect_reconciliation",
+      "start": "net_profit",
+      "include_start": true,
+      "end": "operating_net",
+      "target": "operating_net",
+      "sign_mode": "signed_adjustment"
+    },
+    {
+      "id": "supplement.operating_cross",
+      "kind": "cash_flow_supplement",
+      "type": "cross",
+      "description": "补充资料经营活动现金流量净额 = 主表经营活动现金流量净额",
+      "subtype": "indirect_reconciliation",
+      "target": "operating_net",
+      "other_kind": "cash_flow",
+      "source": "operating_net"
+    },
+    {
+      "id": "supplement.netprofit_cross",
+      "kind": "cash_flow_supplement",
+      "type": "cross",
+      "description": "补充资料净利润 = 利润表净利润",
+      "subtype": "indirect_reconciliation",
+      "target": "net_profit",
+      "other_kind": "income_statement",
+      "source": "net_profit"
+    },
+    {
+      "id": "supplement.cash_change",
+      "kind": "cash_flow_supplement",
+      "type": "linear",
+      "description": "期末现金 - 期初现金 + 期末现金等价物 - 期初现金等价物 = 现金净增加额",
+      "subtype": "cash_change",
+      "target": "cash_increase",
+      "terms": [
+        {
+          "subject": "cash_only_ending",
+          "coefficient": 1
+        },
+        {
+          "subject": "cash_only_opening",
+          "coefficient": -1
+        },
+        {
+          "subject": "cash_equivalents_ending",
+          "coefficient": 1,
+          "optional": true
+        },
+        {
+          "subject": "cash_equivalents_opening",
+          "coefficient": -1,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "supplement.cash_increase_cross",
+      "kind": "cash_flow_supplement",
+      "type": "cross",
+      "description": "补充资料现金净增加额 = 主表现金净增加额",
+      "subtype": "cash_change",
+      "target": "cash_increase",
+      "other_kind": "cash_flow",
+      "source": "cash_increase"
+    },
+    {
+      "id": "equity.opening",
+      "kind": "equity_changes",
+      "type": "matrix_rollforward",
+      "description": "上年年末余额 + 政策变更/差错更正/其他 = 本年年初余额",
+      "target": "year_opening",
+      "start": "previous_year_end",
+      "include_start": true,
+      "end": "year_opening"
+    },
+    {
+      "id": "equity.ending",
+      "kind": "equity_changes",
+      "type": "matrix_rollforward",
+      "description": "本年年初余额 + 本年增减变动金额 = 本年年末余额",
+      "target": "year_ending",
+      "sources": [
+        "year_opening",
+        "year_change"
+      ]
+    },
+    {
+      "id": "equity.horizontal_parent",
+      "kind": "equity_changes",
+      "type": "matrix_horizontal",
+      "description": "归母权益子列横向加总（减库存股）= 归母小计",
+      "target_component": "parent_subtotal",
+      "components": [
+        "capital",
+        "other_equity_tools",
+        "capital_reserve",
+        "treasury_stock",
+        "other_comprehensive_income",
+        "special_reserve",
+        "surplus_reserve",
+        "risk_reserve",
+        "retained_earnings",
+        "other_equity"
+      ]
+    },
+    {
+      "id": "equity.horizontal_total",
+      "kind": "equity_changes",
+      "type": "matrix_horizontal",
+      "description": "权益子列横向加总（减库存股）+ 少数股东权益 = 所有者权益合计",
+      "target_component": "equity_total",
+      "components": [
+        "capital",
+        "other_equity_tools",
+        "capital_reserve",
+        "treasury_stock",
+        "other_comprehensive_income",
+        "special_reserve",
+        "surplus_reserve",
+        "risk_reserve",
+        "retained_earnings",
+        "other_equity",
+        "minority_equity"
+      ]
+    },
+    {
+      "id": "equity.balance_cross",
+      "kind": "equity_changes",
+      "type": "equity_cross",
+      "description": "本年年末各权益科目 = 资产负债表期末对应金额",
+      "period_roles": [
+        "current",
+        "prior"
+      ],
+      "target_row": "year_ending",
+      "other_kind": "balance_sheet",
+      "tolerance_yuan": "0",
+      "mappings": [
+        {
+          "component": "capital",
+          "subject": "capital",
+          "optional": false
+        },
+        {
+          "component": "other_equity_tools",
+          "subject": "other_equity_tools",
+          "optional": true
+        },
+        {
+          "component": "capital_reserve",
+          "subject": "capital_reserve",
+          "optional": true
+        },
+        {
+          "component": "treasury_stock",
+          "subject": "treasury_stock",
+          "optional": true
+        },
+        {
+          "component": "other_comprehensive_income",
+          "subject": "other_comprehensive_income",
+          "optional": true
+        },
+        {
+          "component": "special_reserve",
+          "subject": "special_reserve",
+          "optional": true
+        },
+        {
+          "component": "surplus_reserve",
+          "subject": "surplus_reserve",
+          "optional": true
+        },
+        {
+          "component": "risk_reserve",
+          "subject": "risk_reserve",
+          "optional": true
+        },
+        {
+          "component": "retained_earnings",
+          "subject": "retained_earnings",
+          "optional": false
+        },
+        {
+          "component": "other_equity",
+          "subject": "other_equity",
+          "optional": true
+        },
+        {
+          "component": "minority_equity",
+          "subject": "minority_equity",
+          "optional": true
+        },
+        {
+          "component": "equity_total",
+          "subject": "equity_total",
+          "optional": false
+        },
+        {
+          "component": "parent_subtotal",
+          "subject": "equity_parent_total",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "equity.profit_cross_consolidated",
+      "kind": "equity_changes",
+      "type": "matrix_income_cross",
+      "description": "综合收益行未分配利润 = 归母净利润；少数股东权益 = 少数股东综合收益；总计 = 综合收益总额",
+      "scopes": [
+        "consolidated"
+      ],
+      "target_row": "comprehensive_income",
+      "other_kind": "income_statement",
+      "tolerance_yuan": "0",
+      "mappings": [
+        {
+          "component": "retained_earnings",
+          "subject": "net_profit_parent"
+        },
+        {
+          "component": "minority_equity",
+          "subject": "comprehensive_income_minority"
+        },
+        {
+          "component": "equity_total",
+          "subject": "comprehensive_income"
+        }
+      ]
+    },
+    {
+      "id": "equity.profit_cross_parent",
+      "kind": "equity_changes",
+      "type": "matrix_income_cross",
+      "description": "综合收益行未分配利润 = 净利润；总计 = 综合收益总额",
+      "scopes": [
+        "parent",
+        "standalone"
+      ],
+      "target_row": "comprehensive_income",
+      "other_kind": "income_statement",
+      "tolerance_yuan": "0",
+      "mappings": [
+        {
+          "component": "retained_earnings",
+          "subject": "net_profit"
+        },
+        {
+          "component": "equity_total",
+          "subject": "comprehensive_income"
+        }
+      ]
+    },
+    {
+      "id": "equity.subtotal_total",
+      "kind": "equity_changes",
+      "type": "matrix_horizontal",
+      "description": "归母权益小计 + 少数股东权益 = 所有者权益合计",
+      "target_component": "equity_total",
+      "components": [
+        "parent_subtotal",
+        "minority_equity"
+      ],
+      "required_components": [
+        "parent_subtotal"
+      ]
+    },
+    {
+      "id": "equity.change_details",
+      "kind": "equity_changes",
+      "type": "matrix_hierarchy",
+      "description": "增减变动分类纵向加总；分类的编号分项纵向加总",
+      "target": "year_change",
+      "start": "year_change",
+      "end": "year_ending",
+      "parent_raw_pattern": "^[\\s△▲☆★*＊]*[（(][一二三四五六七八九十]+[）)]",
+      "child_raw_pattern": "^[\\s△▲☆★*＊]*\\d+[.．、]",
+      "direct_children_by_parent": {
+        "所有者投入和减少资本": ["所有者投入资本", "所有者投入的普通股", "其他权益工具持有者投入资本", "股份支付计入所有者权益的金额", "其他"],
+        "利润分配": ["提取盈余公积", "提取一般风险准备", "对所有者的分配", "对所有者或股东的分配", "对所有者(或股东)的分配", "其他"],
+        "所有者权益内部结转": ["资本公积转增资本(或股本)", "盈余公积转增资本(或股本)", "盈余公积弥补亏损", "设定受益计划变动额结转留存收益", "其他综合收益结转留存收益", "其他"],
+        "专项储备": ["本期提取", "本期使用", "提取专项储备", "使用专项储备", "本期提取专项储备", "本期使用专项储备"]
+      },
+      "subdetail_raw_patterns": [
+        "^[\\s△▲☆★*＊]*其中[:：]?"
+      ],
+      "deduction_magnitude_raw_patterns": [
+        "^[\\s△▲☆★*＊]*\\d+[.．、](?:本期)?使用专项储备$"
+      ],
+      "subdetail_by_child": {
+        "提取盈余公积": [
+          "^任意公积金$",
+          "^[#＃](?:储备基金|企业发展基金|利润归还投资)$"
+        ]
+      }
+    },
+    {
+      "id": "cash.opening_supplement_cross",
+      "kind": "cash_flow",
+      "type": "cross_sum",
+      "description": "期初现金 + 期初现金等价物 = 主表期初现金及现金等价物余额",
+      "target": "cash_opening",
+      "other_kind": "cash_flow_supplement",
+      "other_subtype": "cash_change",
+      "other_optional": true,
+      "terms": [
+        {
+          "subject": "cash_only_opening",
+          "coefficient": 1
+        },
+        {
+          "subject": "cash_equivalents_opening",
+          "coefficient": 1,
+          "optional": true
+        }
+      ],
+      "optional_target": true
+    },
+    {
+      "id": "cash.ending_supplement_cross",
+      "kind": "cash_flow",
+      "type": "cross_sum",
+      "description": "期末现金 + 期末现金等价物 = 主表期末现金及现金等价物余额",
+      "target": "cash_ending",
+      "other_kind": "cash_flow_supplement",
+      "other_subtype": "cash_change",
+      "other_optional": true,
+      "terms": [
+        {
+          "subject": "cash_only_ending",
+          "coefficient": 1
+        },
+        {
+          "subject": "cash_equivalents_ending",
+          "coefficient": 1,
+          "optional": true
+        }
+      ],
+      "optional_target": true
+    }
+  ],
+  "evolution_history": [
+    {
+      "action": "add_printed_subtotal_identity",
+      "rule_id": "equity.subtotal_total",
+      "reason": "Protect independently printed parent subtotal and overall total while evaluating numeric permutations; missing intermediate columns remain not_applicable."
+    },
+    {
+      "action": "harden_aliases_and_sign_hints",
+      "reason": "红队审计：总计/归母合计的常见写法未登记会使该行脱离公式或被重复计入；库存股无“减”前缀及“减”字繁体/括号写法会被按加项汇总；损失符号提示中的破折号/引号 OCR 变体会使系数翻转。仅补充别名与正则，不改变已有样本的公式。"
+    },
+    {
+      "action": "positional_row_structure",
+      "reason": "红队审计遗留的结构性问题：子项改为仅在紧随父科目的连续段内排除（同名一级科目不再被整行丢弃）；连续段后的未登记行金额非零时阻断而非默认计入；原值/减项/净额列示不再重复相加净额并新增净额恒等式；库存股及净额结构中的减项已印为负数时不再二次取反；“减”前缀与“损失以-号填列”提示并存且金额非零时阻断。盈余公积补登记储备基金、企业发展基金、利润归还投资三个子项，“#”计入行首标记。"
+    },
+    {
+      "action": "legacy_statement_layout_support",
+      "reason": "支持常见旧式利润表科目名称、资产负债表分组小计，以及现金流量表重复使用的活动区段小计；按区段定位重复小计，并在主表未列期初/期末现金时由补充资料校验。"
+    },
+    {
+      "action": "expanded_accounting_presentation_rules",
+      "reason": "补充合同、租赁、金融和数据资源明细层级；成本加总与营业利润共用新保险费用/摊回方向；已知损失名称按符号提示处理；未知科目及层级继续阻断。"
+    }
+  ],
+  "schema_version": 1,
+  "unit_multipliers": {
+    "元": "1",
+    "千元": "1000",
+    "万元": "10000",
+    "百万元": "1000000",
+    "亿元": "100000000"
+  },
+  "context_children": {
+    "income_statement": {
+      "finance_expenses": [
+        "finance_interest_expenses",
+        "interest_income",
+        "fx_loss",
+        "其他"
+      ],
+      "finance_income": [
+        "finance_interest_expenses",
+        "interest_expenses",
+        "interest_income",
+        "fx_loss",
+        "exchange_income",
+        "其他"
+      ],
+      "investment_income": [
+        "investment_associate",
+        "amortized_asset_derecognition_income"
+      ]
+    }
+  },
+  "top_level_subjects": {
+    "description": "已确认的一级科目。子项连续段之后的未登记行既可能是下一个一级科目，也可能是未标“其中”的续行子项：金额非零时该加总规则阻断，待登记为子项（detail_children/context_children）或一级科目后恢复。",
+    "balance_sheet": [
+      "货币资金",
+      "结算备付金",
+      "拆出资金",
+      "交易性金融资产",
+      "以公允价值计量且其变动计入当期损益的金融资产",
+      "衍生金融资产",
+      "应收票据",
+      "应收账款",
+      "应收票据及应收账款",
+      "应收款项融资",
+      "预付款项",
+      "应收保费",
+      "应收分保账款",
+      "应收分保合同准备金",
+      "应收资金集中管理款",
+      "应收利息",
+      "应收股利",
+      "其他应收款",
+      "买入返售金融资产",
+      "存货",
+      "合同资产",
+      "保险合同资产",
+      "分出再保险合同资产",
+      "持有待售资产",
+      "划分为持有待售的资产",
+      "一年内到期的非流动资产",
+      "其他流动资产",
+      "发放贷款和垫款",
+      "发放贷款及垫款",
+      "债权投资",
+      "可供出售金融资产",
+      "其他债权投资",
+      "持有至到期投资",
+      "长期应收款",
+      "长期股权投资",
+      "其他权益工具投资",
+      "其他非流动金融资产",
+      "投资性房地产",
+      "固定资产",
+      "固定资产清理",
+      "在建工程",
+      "工程物资",
+      "生产性生物资产",
+      "油气资产",
+      "使用权资产",
+      "无形资产",
+      "开发支出",
+      "商誉",
+      "长期待摊费用",
+      "递延所得税资产",
+      "其他非流动资产",
+      "短期借款",
+      "向中央银行借款",
+      "拆入资金",
+      "交易性金融负债",
+      "以公允价值计量且其变动计入当期损益的金融负债",
+      "衍生金融负债",
+      "应付票据",
+      "应付账款",
+      "应付票据及应付账款",
+      "预收款项",
+      "合同负债",
+      "卖出回购金融资产款",
+      "吸收存款及同业存放",
+      "代理买卖证券款",
+      "代理承销证券款",
+      "预收保费",
+      "应付职工薪酬",
+      "应交税费",
+      "应付利息",
+      "应付股利",
+      "其他应付款",
+      "应付手续费及佣金",
+      "应付分保账款",
+      "持有待售负债",
+      "划分为持有待售的负债",
+      "一年内到期的非流动负债",
+      "其他流动负债",
+      "保险合同准备金",
+      "保险合同负债",
+      "分出再保险合同负债",
+      "长期借款",
+      "应付债券",
+      "租赁负债",
+      "长期应付款",
+      "专项应付款",
+      "长期应付职工薪酬",
+      "预计负债",
+      "递延收益",
+      "递延所得税负债",
+      "其他非流动负债",
+      "实收资本",
+      "已归还投资",
+      "实收资本净额",
+      "其他权益工具",
+      "资本公积",
+      "库存股",
+      "其他综合收益",
+      "专项储备",
+      "盈余公积",
+      "一般风险准备",
+      "未分配利润",
+      "归属于母公司所有者权益合计",
+      "少数股东权益",
+      "碳排放权资产",
+      "合同履约成本",
+      "合同取得成本",
+      "合同结算",
+      "非流动合同资产",
+      "非流动合同负债",
+      "长期合同资产",
+      "长期合同负债",
+      "长期租赁负债",
+      "短期租赁负债",
+      "一年内到期的租赁负债",
+      "一年内到期的长期借款",
+      "一年内到期的应付债券",
+      "一年内到期的长期应付款",
+      "一年内到期的长期应收款",
+      "一年内到期的债权投资",
+      "一年内到期的其他债权投资",
+      "融出资金",
+      "存出保证金",
+      "存放同业款项",
+      "贵金属",
+      "应付短期融资款",
+      "同业及其他金融机构存放款项",
+      "应收代位追偿款",
+      "独立账户资产",
+      "独立账户负债",
+      "保户储金及投资款",
+      "应付赔付款",
+      "应付保单红利",
+      "数据资源存货",
+      "数据资源无形资产",
+      "数据资源开发支出",
+      "消耗性生物资产",
+      "开发产品",
+      "开发成本",
+      "待抵扣进项税额",
+      "待认证进项税额",
+      "增值税留抵税额",
+      "预缴税费",
+      "保户质押贷款",
+      "一年内到期的长期应付职工薪酬",
+      "一年内到期的持有至到期投资",
+      "非流动合同履约成本",
+      "非流动合同取得成本",
+      "receivables_and_contract_assets",
+      "fixed_assets_and_construction",
+      "construction_and_materials",
+      "longterm_and_special_payables",
+      "interest_and_dividend_receivable",
+      "interest_and_dividend_payable",
+      "inventory_and_contract_assets",
+      "longterm_and_lease_payables",
+      "rou_and_other_noncurrent_assets"
+    ],
+    "income_statement": [
+      "营业成本",
+      "利息支出",
+      "手续费及佣金支出",
+      "退保金",
+      "赔付支出净额",
+      "提取保险责任准备金净额",
+      "保单红利支出",
+      "分保费用",
+      "税金及附加",
+      "销售费用",
+      "管理费用",
+      "研发费用",
+      "财务费用",
+      "finance_income",
+      "insurance_expenses",
+      "reinsurance_premium_allocation",
+      "reinsurance_service_recovery",
+      "insurance_finance_expenses",
+      "reinsurance_finance_income",
+      "revenue",
+      "insurance_income",
+      "interest_income",
+      "commission_income"
+    ]
+  },
+  "net_presentations": {
+    "description": "原值、减项、净额连续列示时，分区合计只计原值与减项，净额行另以“原值 - 减项 = 净额”校验。净额行与原值行须同名（去掉原价/余额/净额等后缀后相同），其间至多 max_deductions 行减项；减项按抵减金额处理，已印为负数的不再取反。",
+    "balance_sheet": {
+      "id": "bs.net_presentation",
+      "description": "原值 - 减项 = 净额",
+      "net_pattern": "(?:净额|净值)$",
+      "stem_suffix_pattern": "(?:原价|原值|账面余额|余额|净值|净额)$",
+      "max_deductions": 3
+    }
+  },
+  "detail_children_same_source_lane": {
+    "balance_sheet": [
+      "receivables_and_contract_assets",
+      "fixed_assets_and_construction",
+      "construction_and_materials",
+      "longterm_and_special_payables",
+      "interest_and_dividend_receivable",
+      "interest_and_dividend_payable",
+      "inventory_and_contract_assets",
+      "longterm_and_lease_payables",
+      "rou_and_other_noncurrent_assets"
+    ]
+  }
+}

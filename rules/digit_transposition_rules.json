@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "version": 2,
+  "rule_id": "numeric.two_digit_transposition",
+  "description": "交换两个相邻数位上的原有数字；按源精度整数化后的差额须为9的倍数，且实际交换必须恰好消差。",
+  "enabled": true,
+  "candidate_features": {
+    "digit_count": 2,
+    "decimal_radix": 10,
+    "difference_divisor": 9,
+    "max_decimal_places": 2,
+    "max_position_distance": 1,
+    "allow_cross_decimal_point": true
+  },
+  "repair_policy": {
+    "max_position_pairs": 4096,
+    "max_candidates_per_equation": 4096,
+    "require_exact_balance": true,
+    "protect_balanced_rules": true,
+    "ambiguous_candidates": "leave_for_review"
+  },
+  "evidence": [],
+  "evolution_history": [
+    {
+      "action": "reclassified_from_glyph_confusion",
+      "former_pair": [
+        "7",
+        "8"
+      ],
+      "reason": "Use positional permutation rather than a character-replacement training pair."
+    },
+    {
+      "action": "restrict_to_adjacent_places",
+      "former_max_position_distance": null,
+      "reason": "仅限相邻两位互换；不限距离时高位与分位互换可吸收过大差额，远距互换交由诊断提示人工复核。"
+    }
+  ]
+}

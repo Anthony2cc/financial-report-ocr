@@ -1,0 +1,39 @@
+[Unit]
+Description=Financial Report OCR Web Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=financial-ocr
+Group=financial-ocr
+WorkingDirectory=/opt/financial-report-ocr/current
+Environment=PYTHONUTF8=1
+Environment=FINANCIAL_HOST=127.0.0.1
+Environment=FINANCIAL_PORT=8000
+Environment=FINANCIAL_DATA_DIR=/var/lib/financial-report-ocr
+Environment=FINANCIAL_CACHE_DIR=/var/cache/financial-report-ocr
+EnvironmentFile=-/etc/financial-report-ocr/service.env
+EnvironmentFile=-/etc/financial-report-ocr/credentials.env
+StateDirectory=financial-report-ocr
+StateDirectoryMode=0750
+CacheDirectory=financial-report-ocr
+CacheDirectoryMode=0750
+ExecStart=/opt/financial-report-ocr/current/.venv/bin/python /opt/financial-report-ocr/current/start_web.py --no-install
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=1900
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

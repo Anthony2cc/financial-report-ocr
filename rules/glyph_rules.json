@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "version": 7,
+  "description": "默认数字字形混淆对配置：所有自动候选仍须满足精确消差、无竞争候选与已平方程保护。",
+  "confusion_pairs": [
+    {
+      "chars": [
+        "1",
+        "4"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "3",
+        "8"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "6",
+        "8"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "9",
+        "8"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "0",
+        "8"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "2",
+        "3"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "5",
+        "6"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "0",
+        "6"
+      ],
+      "enabled": true,
+      "evidence": []
+    },
+    {
+      "chars": [
+        "3",
+        "4"
+      ],
+      "enabled": true,
+      "evidence": []
+    }
+  ],
+  "repair_policy": {
+    "max_digit_changes": 2,
+    "max_decimal_places": 2,
+    "max_candidates_per_equation": 4096,
+    "max_rounds": 100,
+    "require_exact_balance": true,
+    "protect_balanced_rules": true,
+    "ambiguous_candidates": "leave_for_review",
+    "single_rule_glyph_evidence": "apply"
+  },
+  "evolution_history": [
+    {
+      "action": "reclassify_evidence",
+      "removed_pair": [
+        "7",
+        "8"
+      ],
+      "replacement_rule": "numeric.two_digit_transposition",
+      "reason": "相邻两位数字互换归入独立换位规则，不再作为字符字形混淆对。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.venv/
+.venv.*.bak/
+.venv.lock
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+.claude/
+mineru-api.md
+
+# Local financial-report samples and templates; retain in the workspace, not Git.
+*.pdf
+*.xls
+
+cache/
+output/
+tmp/
+*.egg-info/
+

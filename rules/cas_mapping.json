@@ -1,0 +1,4671 @@
+{
+  "version": 1,
+  "template_sha256": "5c5e35081233d02f29ee456dfec92c14bc1d0d057072809f73b24700497d0e65",
+  "amount_unit": "元",
+  "rounding": "ROUND_HALF_UP",
+  "source_references": [
+    "https://kjs.mof.gov.cn/zhengcefabu/201905/t20190510_3254992.htm",
+    "https://kjs.mof.gov.cn/zhengcefabu/201909/t20190927_3394088.htm",
+    "https://kjs.mof.gov.cn/zhengcefabu/201905/P020190510359607790104.pdf",
+    "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/201910/t20191028_3411190.htm",
+    "https://www.mof.gov.cn/gkml/caizhengwengao/wg201901/wg201912/202005/t20200522_3518364.htm",
+    "https://kjs.mof.gov.cn/zhengcefabu/202308/P020230821585628790308.pdf",
+    "https://kjs.mof.gov.cn/gongzuotongzhi/201812/P020181227598151630019.pdf",
+    "https://kjs.mof.gov.cn/zt/kjzzss/sswd/xjllbzzsswd/202206/t20220621_3819699.htm",
+    "https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/202202/t20220224_3790240.htm"
+  ],
+  "policies": {
+    "purpose": "旧模板列报适配；不追溯变更新准则确认计量。参考约定不等于财政部强制重分类。",
+    "receivable_financing": "按参考约定归入应收票据；融资可能包含应收账款，保留来源审计。",
+    "contract_asset": "按参考约定归入存货；非流动部分依源表分类保留在其他非流动资产。",
+    "noncurrent_financial_assets": "按参考约定归入可供出售金融资产；仅模板合并展示，不改变计量属性。",
+    "lease": "使用权资产归其他非流动资产，租赁负债归长期应付款，已列一年内到期部分不重复计入。",
+    "longterm_staff": "按参考约定归专项应付款；标为模板兼容映射。",
+    "equity_other": "其他权益工具/其他、专项储备、一般风险准备合并E列；少数股东权益无独立列，保留审计，不加入母公司其他权益工具。K列保留全体所有者权益合计。",
+    "equity_rows_without_slot": "专项储备提取使用及其他无目标行项目保存来源与金额诊断，不塞入别的行；期初/变动/期末仍完整。",
+    "supplement_profit": "合并C44=补充资料净利润-同期间少数股东损益；C46=少数股东损益。无补充资料不取利润表补填。",
+    "supplement_right_of_use_depreciation": "《企业会计准则第21号——租赁》第二十一条规定使用权资产参照固定资产折旧；补充资料独立列示的使用权资产摊销与使用权资产折旧为名称替代，按既有旧模板兼容约定计入现金流量表C49，不计入无形资产或长期待摊费用摊销。包含使用权资产的折旧合计优先取合计，明细保留来源且不重复加总；同一期间两种独立名称同时有金额则按映射歧义阻断。",
+    "missing": "blank/dash/未披露保持模板默认；零假设不可冒充识别零。",
+    "unknown": "非零未映射和匹配歧义阻止正式导出；已列明无目标容量项目提供带诊断导出。",
+    "financial_classification": "金融类项目按源表流动/非流动章节分类，同名金融项目分章分别取数；缺乏期限章节证据的非零金额列为未映射阻断。",
+    "legacy_other_business_profit": "旧式利润表“其他业务利润/补贴收入”按其对营业利润的贡献映射到模板“其他收益”；源表原名和金额仍保存在可追溯证据中。",
+    "staff_payable_total": "应付职工薪酬优先采用已披露总额；应付工资、应付福利费作为无总额时的分项合计，有总额时保留明细来源而不重复计入。",
+    "explicit_balance_details": "资产负债表别名匹配到总项及紧邻的“其中”明细时，仅在同分类且总项有金额时采用总项，明细保留来源；其余重复名称仍按歧义处理。",
+    "truncated_cash_label": "仅货币资金映射规则兼容OCR末字缺失的“货币资”，原始科目文字及金额保持不变。",
+    "extended_presentation": "按大陆财务报表科目性质和原表章节作旧模板兼容填报，保留源准则计量金额；不据科目名称逆算旧准则确认计量。未知非零金额不自动归其他项。",
+    "detail_inclusion": "同一原表金额列内，总项与明确其中明细或已登记连续明细同时映入同一目标时只取总项；不同目标须有可验证拆分关系。",
+    "contract_cost": "合同履约成本按原表流动/非流动章节分别填存货/其他非流动资产；合同取得成本分别填其他流动资产/其他非流动资产；合同结算须同时依资产负债侧和期限。",
+    "carbon": "明确碳排放权资产按财会〔2019〕22号列入其他流动资产；其他流动资产下其中项仅保留来源，避免重复。",
+    "data_resources": "数据资源依存货、无形资产、开发支出父项保留；仅有数据资源名称不推定资产类别。",
+    "insurance": "新保险收入与成本净额兼容展示在收入、成本；不还原旧保费、投资成分及准备金计量。摊回费用和再保险财务收益抵减成本。",
+    "cash_lease_tax": "留抵退税收/缴回分别归税费返还/各项税费；租赁负债本息归筹资其他现金流出（旧模板兼容约定），普通租金按原表经营或筹资章节确定。",
+    "combined_items": "不同目标合并列示须有除一个分项外的全部分项金额，差额精确还原剩余项；分项来源独立于目标格其他项目，不能将同格应收款项融资等金额误作分项。"
+  },
+  "aliases": {
+    "分配股利、利润和偿付利息支付的现金": "分配股利、利润或偿付利息支付的现金",
+    "分配股利利润或偿付利息支付的现金": "分配股利、利润或偿付利息支付的现金",
+    "分配股利利润和偿付利息支付的现金": "分配股利、利润或偿付利息支付的现金",
+    "销售商品和提供劳务收到的现金": "销售商品、提供劳务收到的现金",
+    "购买商品和接受劳务支付的现金": "购买商品、接受劳务支付的现金",
+    "现金及现金等价物净增加/(减少)": "现金及现金等价物净增加额",
+    "现金及现金等价物净增加": "现金及现金等价物净增加额",
+    "营业亏损": "营业利润",
+    "亏损总额": "利润总额",
+    "净亏损": "净利润",
+    "归属于母公司所有者的净亏损": "归属于母公司所有者的净利润",
+    "归属于母公司股东的净亏损": "归属于母公司所有者的净利润",
+    "归属于母公司所有者的综合收益": "归属于母公司所有者的综合收益总额",
+    "归属于母公司所有者的综合亏损": "归属于母公司所有者的综合收益总额",
+    "归属于母公司所有者的综合亏损总额": "归属于母公司所有者的综合收益总额",
+    "归属于少数股东的综合收益": "归属于少数股东的综合收益总额",
+    "归属于少数股东的综合亏损": "归属于少数股东的综合收益总额",
+    "归属于少数股东的综合亏损总额": "归属于少数股东的综合收益总额",
+    "综合亏损总额": "综合收益总额",
+    "现金及现金等价物的年末余额": "现金的期末余额",
+    "现金及现金等价物的期末余额": "现金的期末余额",
+    "现金及现金等价物的年初余额": "现金的期初余额",
+    "现金及现金等价物的期初余额": "现金的期初余额",
+    "将净亏损调节为经营活动现金流量": "将净利润调节为经营活动现金流量",
+    "汇总收益": "汇兑收益",
+    "销售商品.提供劳务收到的现金": "销售商品、提供劳务收到的现金",
+    "购买商品.接受劳务支付的现金": "购买商品、接受劳务支付的现金",
+    "购买商品、接收劳务支付的现金": "购买商品、接受劳务支付的现金",
+    "处置子公司及其他营业单位收到的现金净额": "处置子公司及其他营业单位收回的现金净额",
+    "取得子公司及其他投资活动有关的现金净额": "取得子公司及其他营业单位支付的现金净额",
+    "收到的其他与投资活动有关的现金": "收到其他与投资活动有关的现金",
+    "长期待摊费用的摊销": "长期待摊费用摊销",
+    "存货减少": "存货的减少",
+    "支付给职工及为职工支付的现金": "支付给职工以及为职工支付的现金",
+    "年初现金及现金等价物余额": "期初现金及现金等价物余额",
+    "现金及现金等价物年初余额": "期初现金及现金等价物余额",
+    "期初现金和现金等价物余额": "期初现金及现金等价物余额",
+    "现金和现金等价物期初余额": "期初现金及现金等价物余额",
+    "年末现金及现金等价物余额": "期末现金及现金等价物余额",
+    "现金及现金等价物年末余额": "期末现金及现金等价物余额",
+    "年末现金和现金等价物余额": "期末现金及现金等价物余额",
+    "期末现金和现金等价物余额": "期末现金及现金等价物余额",
+    "现金及现金等价物期初余额": "期初现金及现金等价物余额",
+    "现金的年末余额": "现金的期末余额",
+    "现金期末余额": "现金的期末余额",
+    "现金年末余额": "现金的期末余额",
+    "现金的年初余额": "现金的期初余额",
+    "上期期末余额": "上年年末余额",
+    "现金的上年年末余额": "现金的期初余额",
+    "减:现金的上年年末余额": "减:现金的期初余额",
+    "现金期初余额": "现金的期初余额",
+    "现金年初余额": "现金的期初余额",
+    "现金等价物的年末余额": "现金等价物的期末余额",
+    "现金等价物期末余额": "现金等价物的期末余额",
+    "现金等价物年末余额": "现金等价物的期末余额",
+    "现金等价物的年初余额": "现金等价物的期初余额",
+    "现金等价物期初余额": "现金等价物的期初余额",
+    "现金等价物年初余额": "现金等价物的期初余额",
+    "递延所得税资产的减少": "递延所得税资产减少",
+    "递延所得税负债的增加": "递延所得税负债增加",
+    "归属母公司所有者的其他综合收益的税后净额": "归属于母公司所有者的其他综合收益的税后净额",
+    "归属于母公司股东的综合收益总额": "归属于母公司所有者的综合收益总额",
+    "应交税金": "应交税费",
+    "固定资产合计": "固定资产",
+    "固定资产净额": "固定资产",
+    "长期负债合计": "非流动负债合计",
+    "主营业务收入": "营业收入",
+    "主营业务成本": "营业成本",
+    "主营业务税金及附加": "税金及附加",
+    "所得税": "所得税费用",
+    "收到的其他与经营活动有关的现金": "收到其他与经营活动有关的现金",
+    "支付的其他与经营活动有关的现金": "支付其他与经营活动有关的现金",
+    "经营性应收项目的减少(减:增加)": "经营性应收项目的减少",
+    "经营性应付项目的增加(减:减少)": "经营性应付项目的增加",
+    "收到的其他与筹资活动有关的现金": "收到其他与筹资活动有关的现金",
+    "支付的其他与筹资活动有关的现金": "支付其他与筹资活动有关的现金",
+    "其他业务利润": "其他收益",
+    "补贴收入": "其他收益",
+    "预付账款": "预付款项",
+    "预收账款": "预收款项",
+    "其它流动资产": "其他流动资产",
+    "其它非流动资产": "其他非流动资产",
+    "资本化研发支出": "开发支出",
+    "股东投入和减少资本": "所有者投入和减少资本",
+    "所有者投入普通股": "所有者投入的普通股",
+    "股东投入普通股": "股东投入的普通股",
+    "其他权益工具持有者投入的资本": "其他权益工具持有者投入资本",
+    "股份支付计入所有者权益金额": "股份支付计入所有者权益的金额",
+    "股份支付计入股东权益金额": "股份支付计入股东权益的金额",
+    "股份支付计入股东权益的金额": "股份支付计入所有者权益的金额",
+    "股东权益内部结转": "所有者权益内部结转",
+    "对股东的分配": "对所有者(或股东)的分配",
+    "对所有者或股东的分配": "对所有者(或股东)的分配",
+    "支付的其他与投资活动有关的现金": "支付其他与投资活动有关的现金",
+    "现金及现金等价物净增加/(减少)额": "现金及现金等价物净增加额",
+    "现金及现金等价物净增加（减少）额": "现金及现金等价物净增加额",
+    "取得投资收益所收到的现金": "取得投资收益收到的现金",
+    "取得借款所收到的现金": "取得借款收到的现金",
+    "偿还债务所支付的现金": "偿还债务支付的现金",
+    "购建固定资产、无形资产和其他长期资产所支付的现金": "购建固定资产、无形资产和其他长期资产支付的现金",
+    "处置固定资产、无形资产和其他长期资产所收回的现金净额": "处置固定资产、无形资产和其他长期资产收回的现金净额",
+    "营业税金及附加": "税金及附加",
+    "营业费用": "销售费用",
+    "递延税款借项": "递延所得税资产",
+    "实收资本(股本)": "实收资本(或股本)",
+    "期初现金和现金等价物": "期初现金及现金等价物余额",
+    "累计亏损": "未分配利润",
+    "净亏损": "净利润",
+    "减:现金的上年年末余额": "减:现金的期初余额",
+    "一、上年期末余额": "一、上年年末余额",
+    "二、本年期初余额": "二、本年年初余额",
+    "本年增减变动金额(减少以\"-\"号列示)": "本年增减变动金额(减少以\"-\"号填列)",
+    "本期增减变动金额(减少以\"-\"号填列)": "本年增减变动金额(减少以\"-\"号填列)",
+    "本年增减变动金额(减少\"-\"号填)": "本年增减变动金额(减少以\"-\"号填列)",
+    "归属于母公司所有者权益": "归属于母公司所有者权益合计",
+    "归属于母公司股东权益": "归属于母公司所有者权益合计",
+    "归属于母公司的所有者权益合计": "归属于母公司所有者权益合计",
+    "归属于母公司的股东权益合计": "归属于母公司所有者权益合计",
+    "归属母公司所有者权益合计": "归属于母公司所有者权益合计",
+    "归属母公司股东权益合计": "归属于母公司所有者权益合计",
+    "归属于母公司所有者权益小计": "归属于母公司所有者权益合计",
+    "归属于母公司股东权益小计": "归属于母公司所有者权益合计",
+    "归属于母公司股东权益总计": "归属于母公司所有者权益合计",
+    "归属于母公司所有者的权益合计": "归属于母公司所有者权益合计",
+    "归属于母公司股东的权益合计": "归属于母公司所有者权益合计",
+    "归属于母公司股东的净利润": "归属于母公司所有者的净利润",
+    "负债和所有者权益总额": "负债和所有者权益总计",
+    "负债及所有者权益总额": "负债和所有者权益总计",
+    "负债和权益总计": "负债和所有者权益总计",
+    "负债及权益总计": "负债和所有者权益总计",
+    "负债与所有者权益总计": "负债和所有者权益总计",
+    "负债与股东权益总计": "负债和所有者权益总计",
+    "期末现金和现金等价物": "期末现金及现金等价物余额",
+    "汇率变动对现金的影响": "汇率变动对现金及现金等价物的影响",
+    "现金和现金等价物净增加额": "现金及现金等价物净增加额",
+    "经营活动使用的现金流量净额": "经营活动产生的现金流量净额",
+    "投资活动使用的现金流量净额": "投资活动产生的现金流量净额",
+    "筹资活动使用的现金流量净额": "筹资活动产生的现金流量净额",
+    "经营活动产生（使用）的现金流量净额": "经营活动产生的现金流量净额",
+    "投资活动产生（使用）的现金流量净额": "投资活动产生的现金流量净额",
+    "筹资活动产生（使用）的现金流量净额": "筹资活动产生的现金流量净额",
+    "现金的净增加额": "现金及现金等价物净增加额",
+    "现金净增加额": "现金及现金等价物净增加额",
+    "现金净变动情况": "现金及现金等价物净变动情况",
+    "综合亏损总额": "综合收益总额"
+  },
+  "reference_rows": [
+    "主营业务利润",
+    "营业总成本",
+    "将净利润调节为经营活动现金流量",
+    "现金及现金等价物净变动情况",
+    "现金流入小计",
+    "现金流出小计",
+    "长期投资合计",
+    "无形资产及其他资产合计",
+    "现金",
+    "现金等价物"
+  ],
+  "reference_totals": {
+    "按经营持续性分类": [
+      [
+        {
+          "subjects": [
+            "净利润"
+          ],
+          "coefficient": 1
+        }
+      ],
+      [
+        {
+          "subjects": [
+            "持续经营净利润"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "终止经营净利润"
+          ],
+          "coefficient": 1
+        }
+      ]
+    ],
+    "按所有权归属分类": [
+      [
+        {
+          "subjects": [
+            "净利润"
+          ],
+          "coefficient": 1
+        }
+      ],
+      [
+        {
+          "subjects": [
+            "归属于母公司所有者的净利润"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "少数股东损益"
+          ],
+          "coefficient": 1
+        }
+      ]
+    ],
+    "归属于母公司所有者的其他综合收益的税后净额": [
+      [
+        {
+          "subjects": [
+            "其他综合收益的税后净额"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "归属于少数股东的其他综合收益的税后净额"
+          ],
+          "coefficient": -1
+        }
+      ],
+      [
+        {
+          "subjects": [
+            "不能重分类进损益的其他综合收益",
+            "以后不能重分类进损益的其他综合收益"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "将重分类进损益的其他综合收益",
+            "以后将重分类进损益的其他综合收益"
+          ],
+          "coefficient": 1
+        }
+      ]
+    ],
+    "归属于少数股东的综合收益总额": [
+      [
+        {"subjects": ["综合收益总额"], "coefficient": 1},
+        {"subjects": ["归属于母公司所有者的综合收益总额"], "coefficient": -1}
+      ]
+    ],
+    "归属于母公司所有者的综合收益总额": [
+      [
+        {
+          "subjects": [
+            "综合收益总额"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "归属于少数股东的综合收益总额"
+          ],
+          "coefficient": -1
+        }
+      ],
+      [
+        {
+          "subjects": [
+            "归属于母公司所有者的净利润"
+          ],
+          "coefficient": 1
+        },
+        {
+          "subjects": [
+            "归属于母公司所有者的其他综合收益的税后净额"
+          ],
+          "coefficient": 1
+        }
+      ]
+    ]
+  },
+  "rules": [
+    {
+      "id": "balance_sheet.main.C5",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C5",
+      "terms": [
+        {
+          "subjects": [
+            "货币资金",
+            "货币资"
+          ]
+        },
+        {
+          "subjects": [
+            "结算备付金"
+          ]
+        },
+        {
+          "subjects": [
+            "存放中央银行款项"
+          ]
+        },
+        {
+          "subjects": [
+            "现金及存放中央银行款项"
+          ]
+        },
+        {
+          "subjects": [
+            "现金及银行存款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C6",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C6",
+      "terms": [
+        {
+          "subjects": [
+            "以公允价值计量且其变动计入当期损益的金融资产"
+          ]
+        },
+        {
+          "subjects": [
+            "交易性金融资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C7",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C7",
+      "terms": [
+        {
+          "subjects": [
+            "衍生金融资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C8",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C8",
+      "terms": [
+        {
+          "subjects": [
+            "应收票据"
+          ]
+        },
+        {
+          "subjects": [
+            "应收款项融资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C9",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C9",
+      "terms": [
+        {
+          "subjects": [
+            "应收账款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C10",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C10",
+      "terms": [
+        {
+          "subjects": [
+            "预付款项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C11",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C11",
+      "terms": [
+        {
+          "subjects": [
+            "应收利息"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C12",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C12",
+      "terms": [
+        {
+          "subjects": [
+            "应收股利"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C13",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C13",
+      "terms": [
+        {
+          "subjects": [
+            "其他应收款"
+          ]
+        },
+        {
+          "subjects": [
+            "应收资金集中管理款"
+          ]
+        },
+        {
+          "subjects": [
+            "存出保证金"
+          ],
+          "classification": "current_asset"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C14",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C14",
+      "terms": [
+        {
+          "subjects": [
+            "存货"
+          ]
+        },
+        {
+          "subjects": [
+            "合同资产"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "数据资源存货"
+          ]
+        },
+        {
+          "subjects": [
+            "合同结算"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "合同履约成本"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "消耗性生物资产"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "开发产品"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "开发成本"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "存货及合同资产",
+            "存货和合同资产"
+          ],
+          "classification": "current_asset"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C15",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C15",
+      "terms": [
+        {
+          "subjects": [
+            "持有待售资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C16",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C16",
+      "terms": [
+        {
+          "subjects": [
+            "一年内到期的非流动资产"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的长期应收款"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的债权投资"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的其他债权投资"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的持有至到期投资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C17",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C17",
+      "terms": [
+        {
+          "subjects": [
+            "其他流动资产"
+          ]
+        },
+        {
+          "subjects": [
+            "应收保费"
+          ]
+        },
+        {
+          "subjects": [
+            "应收分保账款"
+          ]
+        },
+        {
+          "subjects": [
+            "应收分保合同准备金"
+          ]
+        },
+        {
+          "subjects": [
+            "拆出资金"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "买入返售金融资产"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "发放贷款和垫款"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "发放贷款及垫款"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "保险合同资产"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "分出再保险合同资产"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "碳排放权资产"
+          ]
+        },
+        {
+          "subjects": [
+            "合同取得成本"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "待抵扣进项税额"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "待认证进项税额"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "增值税留抵税额"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "预缴税费"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "存放同业款项"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "融出资金"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "贵金属"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "应收代位追偿款"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "保户质押贷款"
+          ],
+          "classification": "current_asset"
+        },
+        {
+          "subjects": [
+            "独立账户资产"
+          ],
+          "classification": "current_asset"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C21",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C21",
+      "terms": [
+        {
+          "subjects": [
+            "可供出售金融资产"
+          ]
+        },
+        {
+          "subjects": [
+            "其他权益工具投资"
+          ]
+        },
+        {
+          "subjects": [
+            "其他债权投资"
+          ]
+        },
+        {
+          "subjects": [
+            "其他非流动金融资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C22",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C22",
+      "terms": [
+        {
+          "subjects": [
+            "持有至到期投资"
+          ]
+        },
+        {
+          "subjects": [
+            "债权投资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C23",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C23",
+      "terms": [
+        {
+          "subjects": [
+            "长期应收款"
+          ]
+        },
+        {
+          "subjects": [
+            "发放贷款和垫款"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "发放贷款及垫款"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "融出资金"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "保户质押贷款"
+          ],
+          "classification": "noncurrent_asset"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C24",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C24",
+      "terms": [
+        {
+          "subjects": [
+            "长期股权投资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C25",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C25",
+      "terms": [
+        {
+          "subjects": [
+            "投资性房地产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C26",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C26",
+      "terms": [
+        {
+          "subjects": [
+            "固定资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C27",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C27",
+      "terms": [
+        {
+          "subjects": [
+            "在建工程"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C28",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C28",
+      "terms": [
+        {
+          "subjects": [
+            "工程物资"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C29",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C29",
+      "terms": [
+        {
+          "subjects": [
+            "固定资产清理"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C30",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C30",
+      "terms": [
+        {
+          "subjects": [
+            "生产性生物资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C31",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C31",
+      "terms": [
+        {
+          "subjects": [
+            "油气资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C32",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C32",
+      "terms": [
+        {
+          "subjects": [
+            "无形资产"
+          ]
+        },
+        {
+          "subjects": [
+            "数据资源无形资产"
+          ]
+        },
+        {
+          "subjects": [
+            "土地使用权"
+          ]
+        },
+        {
+          "subjects": [
+            "专利权"
+          ]
+        },
+        {
+          "subjects": [
+            "非专利技术"
+          ]
+        },
+        {
+          "subjects": [
+            "特许经营权"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C33",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C33",
+      "terms": [
+        {
+          "subjects": [
+            "开发支出"
+          ]
+        },
+        {
+          "subjects": [
+            "数据资源开发支出"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C34",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C34",
+      "terms": [
+        {
+          "subjects": [
+            "商誉"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C35",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C35",
+      "terms": [
+        {
+          "subjects": [
+            "长期待摊费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C36",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C36",
+      "terms": [
+        {
+          "subjects": [
+            "递延所得税资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C37",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C37",
+      "terms": [
+        {
+          "subjects": [
+            "其他非流动资产"
+          ]
+        },
+        {
+          "subjects": [
+            "使用权资产"
+          ]
+        },
+        {
+          "subjects": [
+            "拆出资金"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "买入返售金融资产"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "保险合同资产"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "分出再保险合同资产"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "合同资产"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "非流动合同资产"
+          ]
+        },
+        {
+          "subjects": [
+            "长期合同资产"
+          ]
+        },
+        {
+          "subjects": [
+            "非流动合同履约成本"
+          ]
+        },
+        {
+          "subjects": [
+            "非流动合同取得成本"
+          ]
+        },
+        {
+          "subjects": [
+            "合同结算"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "合同履约成本"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "合同取得成本"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "存放同业款项"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "存出保证金"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "贵金属"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "应收代位追偿款"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "独立账户资产"
+          ],
+          "classification": "noncurrent_asset"
+        },
+        {
+          "subjects": [
+            "使用权资产及其他非流动资产",
+            "使用权资产和其他非流动资产"
+          ],
+          "classification": "noncurrent_asset"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F5",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F5",
+      "terms": [
+        {
+          "subjects": [
+            "短期借款"
+          ]
+        },
+        {
+          "subjects": [
+            "向中央银行借款"
+          ]
+        },
+        {
+          "subjects": [
+            "拆入资金"
+          ]
+        },
+        {
+          "subjects": [
+            "应付短期融资款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F6",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F6",
+      "terms": [
+        {
+          "subjects": [
+            "以公允价值计量且其变动计入当期损益的金融负债"
+          ]
+        },
+        {
+          "subjects": [
+            "交易性金融负债"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F7",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F7",
+      "terms": [
+        {
+          "subjects": [
+            "衍生金融负债"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F8",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F8",
+      "terms": [
+        {
+          "subjects": [
+            "应付票据"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F9",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F9",
+      "terms": [
+        {
+          "subjects": [
+            "应付账款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F10",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F10",
+      "terms": [
+        {
+          "subjects": [
+            "预收款项"
+          ]
+        },
+        {
+          "subjects": [
+            "合同负债"
+          ],
+          "exclude_classifications": [
+            "noncurrent_liability"
+          ]
+        },
+        {
+          "subjects": [
+            "合同结算"
+          ],
+          "classification": "current_liability"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F11",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F11",
+      "terms": [
+        {
+          "subjects": [
+            "应付工资"
+          ]
+        },
+        {
+          "subjects": [
+            "应付福利费"
+          ]
+        }
+      ],
+      "preferred_terms": [
+        {
+          "subjects": [
+            "应付职工薪酬"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F12",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F12",
+      "terms": [
+        {
+          "subjects": [
+            "应交税费"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F13",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F13",
+      "terms": [
+        {
+          "subjects": [
+            "应付利息"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F14",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F14",
+      "terms": [
+        {
+          "subjects": [
+            "应付股利"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F15",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F15",
+      "terms": [
+        {
+          "subjects": [
+            "其他应付款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F16",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F16",
+      "terms": [
+        {
+          "subjects": [
+            "持有待售负债"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F17",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F17",
+      "terms": [
+        {
+          "subjects": [
+            "一年内到期的非流动负债"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的租赁负债"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的长期借款"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的应付债券"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的长期应付款"
+          ]
+        },
+        {
+          "subjects": [
+            "一年内到期的长期应付职工薪酬"
+          ]
+        },
+        {
+          "subjects": [
+            "短期租赁负债"
+          ]
+        },
+        {
+          "subjects": [
+            "租赁负债"
+          ],
+          "classification": "current_liability"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F18",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F18",
+      "terms": [
+        {
+          "subjects": [
+            "其他流动负债"
+          ]
+        },
+        {
+          "subjects": [
+            "卖出回购金融资产款"
+          ]
+        },
+        {
+          "subjects": [
+            "代理买卖证券款"
+          ]
+        },
+        {
+          "subjects": [
+            "代理承销证券款"
+          ]
+        },
+        {
+          "subjects": [
+            "预收保费"
+          ]
+        },
+        {
+          "subjects": [
+            "应付手续费及佣金"
+          ]
+        },
+        {
+          "subjects": [
+            "应付分保账款"
+          ]
+        },
+        {
+          "subjects": [
+            "应付资金集中管理款"
+          ]
+        },
+        {
+          "subjects": [
+            "保险合同负债"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "分出再保险合同负债"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "保险合同准备金"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "吸收存款及同业存放"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "吸收存款"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "同业及其他金融机构存放款项"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "保户储金及投资款"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "独立账户负债"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "应付赔付款"
+          ],
+          "classification": "current_liability"
+        },
+        {
+          "subjects": [
+            "应付保单红利"
+          ],
+          "classification": "current_liability"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F21",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F21",
+      "terms": [
+        {
+          "subjects": [
+            "长期借款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F22",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F22",
+      "terms": [
+        {
+          "subjects": [
+            "应付债券"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F23",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F23",
+      "terms": [
+        {
+          "subjects": [
+            "优先股"
+          ],
+          "context": "bonds",
+          "allow_detail": true
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F24",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F24",
+      "terms": [
+        {
+          "subjects": [
+            "永续债"
+          ],
+          "context": "bonds",
+          "allow_detail": true
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F25",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F25",
+      "terms": [
+        {
+          "subjects": [
+            "长期应付款"
+          ]
+        },
+        {
+          "subjects": [
+            "租赁负债"
+          ],
+          "exclude_classifications": [
+            "current_liability"
+          ]
+        },
+        {
+          "subjects": [
+            "长期租赁负债"
+          ]
+        },
+        {
+          "subjects": [
+            "长期应付款及租赁负债",
+            "长期应付款和租赁负债"
+          ],
+          "classification": "noncurrent_liability"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F26",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F26",
+      "terms": [
+        {
+          "subjects": [
+            "专项应付款"
+          ]
+        },
+        {
+          "subjects": [
+            "长期应付职工薪酬"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F27",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F27",
+      "terms": [
+        {
+          "subjects": [
+            "预计负债"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F28",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F28",
+      "terms": [
+        {
+          "subjects": [
+            "递延收益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F29",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F29",
+      "terms": [
+        {
+          "subjects": [
+            "递延所得税负债"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F30",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F30",
+      "terms": [
+        {
+          "subjects": [
+            "其他非流动负债"
+          ]
+        },
+        {
+          "subjects": [
+            "保险合同负债"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "分出再保险合同负债"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "保险合同准备金"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "吸收存款及同业存放"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "吸收存款"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "非流动合同负债"
+          ]
+        },
+        {
+          "subjects": [
+            "长期合同负债"
+          ]
+        },
+        {
+          "subjects": [
+            "合同结算"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "同业及其他金融机构存放款项"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "保户储金及投资款"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "独立账户负债"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "应付赔付款"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "应付保单红利"
+          ],
+          "classification": "noncurrent_liability"
+        },
+        {
+          "subjects": [
+            "合同负债"
+          ],
+          "classification": "noncurrent_liability"
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F34",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F34",
+      "terms": [
+        {
+          "subjects": [
+            "实收资本(或股本)",
+            "实收资本",
+            "股本"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F35",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F35",
+      "terms": [
+        {
+          "subjects": [
+            "其他权益工具"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F36",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F36",
+      "terms": [
+        {
+          "subjects": [
+            "优先股"
+          ],
+          "context": "equity_tools",
+          "allow_detail": true
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F37",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F37",
+      "terms": [
+        {
+          "subjects": [
+            "永续债"
+          ],
+          "context": "equity_tools",
+          "allow_detail": true
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F38",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F38",
+      "terms": [
+        {
+          "subjects": [
+            "资本公积"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F39",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F39",
+      "terms": [
+        {
+          "subjects": [
+            "减：库存股"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F40",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F40",
+      "terms": [
+        {
+          "subjects": [
+            "其他综合收益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F41",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F41",
+      "terms": [
+        {
+          "subjects": [
+            "盈余公积"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F42",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F42",
+      "terms": [
+        {
+          "subjects": [
+            "未分配利润"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F43",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F43",
+      "terms": [
+        {
+          "subjects": [
+            "专项储备"
+          ]
+        },
+        {
+          "subjects": [
+            "一般风险准备"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.F45",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F45",
+      "terms": [
+        {
+          "subjects": [
+            "少数股东权益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C4",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C4",
+      "terms": [
+        {
+          "subjects": [
+            "营业总收入"
+          ]
+        }
+      ],
+      "fallback_terms": [
+        {
+          "subjects": [
+            "营业收入"
+          ],
+          "allow_detail": true
+        },
+        {
+          "subjects": [
+            "利息收入"
+          ],
+          "context": "revenue"
+        },
+        {
+          "subjects": [
+            "已赚保费"
+          ]
+        },
+        {
+          "subjects": [
+            "手续费及佣金收入"
+          ]
+        },
+        {
+          "subjects": [
+            "保险服务收入"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C5",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C5",
+      "terms": [
+        {
+          "subjects": [
+            "营业成本"
+          ],
+          "allow_detail": true
+        },
+        {
+          "subjects": [
+            "利息支出"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "手续费及佣金支出"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "退保金"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "赔付支出净额"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "提取保险责任准备金净额"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "保单红利支出"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "分保费用"
+          ],
+          "context": "costs"
+        },
+        {
+          "subjects": [
+            "保险服务费用"
+          ]
+        },
+        {
+          "subjects": [
+            "分出保费的分摊"
+          ]
+        },
+        {
+          "subjects": [
+            "承保财务损失"
+          ],
+          "sign": "insurance_loss"
+        },
+        {
+          "subjects": [
+            "摊回保险服务费用"
+          ],
+          "sign": "recovery"
+        },
+        {
+          "subjects": [
+            "分出再保险财务收益"
+          ],
+          "sign": "recovery"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C6",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C6",
+      "terms": [
+        {
+          "subjects": [
+            "税金及附加"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C7",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C7",
+      "terms": [
+        {
+          "subjects": [
+            "销售费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C8",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C8",
+      "terms": [
+        {
+          "subjects": [
+            "管理费用"
+          ]
+        },
+        {
+          "subjects": [
+            "研发费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C9",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C9",
+      "terms": [
+        {
+          "subjects": [
+            "财务费用"
+          ]
+        },
+        {
+          "subjects": [
+            "财务收入",
+            "财务净收入",
+            "财务收益"
+          ],
+          "coefficient": -1
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C11",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C11",
+      "terms": [
+        {
+          "subjects": [
+            "公允价值变动收益",
+            "公允价值变动损失"
+          ],
+          "sign": "gain"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C12",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C12",
+      "terms": [
+        {
+          "subjects": [
+            "投资收益",
+            "投资损失"
+          ],
+          "sign": "gain"
+        },
+        {
+          "subjects": [
+            "以摊余成本计量的金融资产终止确认收益"
+          ],
+          "exclude_parents": [
+            "投资收益",
+            "投资损失"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C13",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C13",
+      "terms": [
+        {
+          "subjects": [
+            "对联营企业和合营企业的投资收益"
+          ],
+          "allow_detail": true
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C14",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C14",
+      "terms": [
+        {
+          "subjects": [
+            "资产处置收益",
+            "资产处置损失"
+          ],
+          "sign": "gain"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C15",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C15",
+      "terms": [
+        {
+          "subjects": [
+            "加：其他收益"
+          ]
+        },
+        {
+          "subjects": [
+            "净敞口套期收益"
+          ],
+          "sign": "gain"
+        },
+        {
+          "subjects": [
+            "汇兑收益"
+          ],
+          "sign": "gain"
+        },
+        {
+          "subjects": [
+            "净敞口套期损失"
+          ],
+          "sign": "gain",
+          "exclude_parents": [
+            "财务费用"
+          ]
+        },
+        {
+          "subjects": [
+            "汇兑损失"
+          ],
+          "sign": "gain",
+          "exclude_parents": [
+            "财务费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C17",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C17",
+      "terms": [
+        {
+          "subjects": [
+            "加：营业外收入"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C18",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C18",
+      "terms": [
+        {
+          "subjects": [
+            "减：营业外支出"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C19",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C19",
+      "terms": [
+        {
+          "subjects": [
+            "其他"
+          ],
+          "context": "profit_total"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C21",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C21",
+      "terms": [
+        {
+          "subjects": [
+            "减：所得税费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C22",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C22",
+      "terms": [
+        {
+          "subjects": [
+            "其他"
+          ],
+          "context": "net_profit"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C24",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C24",
+      "terms": [
+        {
+          "subjects": [
+            "持续经营净利润"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C25",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C25",
+      "terms": [
+        {
+          "subjects": [
+            "终止经营净利润"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C26",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C26",
+      "terms": [
+        {
+          "subjects": [
+            "其他"
+          ],
+          "context": "net_classification"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C27",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C27",
+      "terms": [
+        {
+          "subjects": [
+            "其他综合收益的税后净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C29",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C29",
+      "terms": [
+        {
+          "subjects": [
+            "重新计量设定受益计划变动额",
+            "重新计量设定受益计划净负债或净资产的变动"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C30",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C30",
+      "terms": [
+        {
+          "subjects": [
+            "权益法下不能转损益的其他综合收益",
+            "权益法下在被投资单位不能重分类进损益的其他综合收益中享有的份额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C31",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C31",
+      "terms": [
+        {
+          "subjects": [
+            "其他权益工具投资公允价值变动"
+          ]
+        },
+        {
+          "subjects": [
+            "企业自身信用风险公允价值变动"
+          ]
+        },
+        {
+          "subjects": [
+            "不能转损益的保险合同金融变动"
+          ]
+        },
+        {
+          "subjects": [
+            "其他"
+          ],
+          "context": "oci_nonreclass"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C33",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C33",
+      "terms": [
+        {
+          "subjects": [
+            "权益法下可转损益的其他综合收益",
+            "权益法下在被投资单位以后将重分类进损益的其他综合收益中享有的份额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C34",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C34",
+      "terms": [
+        {
+          "subjects": [
+            "其他债权投资公允价值变动"
+          ]
+        },
+        {
+          "subjects": [
+            "可供出售金融资产公允价值变动损益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C35",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C35",
+      "terms": [
+        {
+          "subjects": [
+            "金融资产重分类计入其他综合收益的金额"
+          ]
+        },
+        {
+          "subjects": [
+            "持有至到期投资重分类为可供出售金融资产损益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C36",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C36",
+      "terms": [
+        {
+          "subjects": [
+            "现金流量套期储备",
+            "现金流量套取储备",
+            "现金流量套期损益的有效部分"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C37",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C37",
+      "terms": [
+        {
+          "subjects": [
+            "外币财务报表折算差额",
+            "外币报表折算差额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C38",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C38",
+      "terms": [
+        {
+          "subjects": [
+            "其他债权投资信用减值准备"
+          ]
+        },
+        {
+          "subjects": [
+            "可转损益的保险合同金融变动"
+          ]
+        },
+        {
+          "subjects": [
+            "其他"
+          ],
+          "context": "oci_reclass"
+        }
+      ]
+    },
+    {
+      "id": "income_statement.main.C41",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C41",
+      "terms": [
+        {
+          "subjects": [
+            "基本每股收益"
+          ]
+        }
+      ],
+      "dimension": "yuan_per_share"
+    },
+    {
+      "id": "income_statement.main.C42",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C42",
+      "terms": [
+        {
+          "subjects": [
+            "稀释每股收益"
+          ]
+        }
+      ],
+      "dimension": "yuan_per_share"
+    },
+    {
+      "id": "income_statement.main.C10",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C10",
+      "terms": [
+        {
+          "subjects": [
+            "信用减值损失",
+            "信用减值损失转回",
+            "信用减值转回"
+          ],
+          "sign": "impairment"
+        },
+        {
+          "subjects": [
+            "资产减值损失",
+            "资产减值损失转回",
+            "资产减值转回"
+          ],
+          "sign": "impairment"
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C5",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C5",
+      "terms": [
+        {
+          "subjects": [
+            "销售商品.提供劳务收到的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C6",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C6",
+      "terms": [
+        {
+          "subjects": [
+            "收到的税费返还"
+          ]
+        },
+        {
+          "subjects": [
+            "收到增值税留抵退税款",
+            "收到的增值税留抵退税款",
+            "收到的增值税留抵退税"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C7",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C7",
+      "terms": [
+        {
+          "subjects": [
+            "收到其他与经营活动有关的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "客户存款和同业存放款项净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "向中央银行借款净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "向其他金融机构拆入资金净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "拆入资金净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "回购业务资金净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "收取利息、手续费及佣金的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "收到原保险合同保费取得的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "收到再保险业务现金净额"
+          ]
+        },
+        {
+          "subjects": [
+            "保户储金及投资款净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "处置交易性金融资产净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "拆入资金及卖出回购金融资产款净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "收到保费取得的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "收取的利息、手续费及佣金"
+          ]
+        },
+        {
+          "subjects": [
+            "收取利息的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "收取手续费及佣金的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C9",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C9",
+      "terms": [
+        {
+          "subjects": [
+            "购买商品.接受劳务支付的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C10",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C10",
+      "terms": [
+        {
+          "subjects": [
+            "支付给职工以及为职工支付的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C11",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C11",
+      "terms": [
+        {
+          "subjects": [
+            "支付的各项税费"
+          ]
+        },
+        {
+          "subjects": [
+            "缴回增值税留抵退税款",
+            "缴回的增值税留抵退税款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C12",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C12",
+      "terms": [
+        {
+          "subjects": [
+            "支付其他与经营活动有关的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "客户贷款及垫款净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "存放中央银行和同业款项净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "支付利息、手续费及佣金的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "支付原保险合同赔付款项的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "支付保单红利的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "拆出资金净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "支付保险合同赔付款项的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "拆出资金及买入返售金融资产净增加额"
+          ]
+        },
+        {
+          "subjects": [
+            "支付的利息、手续费及佣金"
+          ]
+        },
+        {
+          "subjects": [
+            "支付租金",
+            "支付的租赁款"
+          ],
+          "context": "operating"
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C16",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C16",
+      "terms": [
+        {
+          "subjects": [
+            "收回投资收到的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C17",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C17",
+      "terms": [
+        {
+          "subjects": [
+            "取得投资收益收到的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C18",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C18",
+      "terms": [
+        {
+          "subjects": [
+        "处置固定资产.无形资产和其他长期资产所收回的现金净额",
+        "处置固定资产.无形资产和其他长期资产收回的现金净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C19",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C19",
+      "terms": [
+        {
+          "subjects": [
+            "处置子公司及其他营业单位收回的现金净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C20",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C20",
+      "terms": [
+        {
+          "subjects": [
+            "收到其他与投资活动有关的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C22",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C22",
+      "terms": [
+        {
+          "subjects": [
+        "购建固定资产.无形资产和其他长期资产所支付的现金",
+        "购建固定资产.无形资产和其他长期资产支付的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C23",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C23",
+      "terms": [
+        {
+          "subjects": [
+            "投资支付的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C24",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C24",
+      "terms": [
+        {
+          "subjects": [
+            "取得子公司及其他营业单位支付的现金净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C25",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C25",
+      "terms": [
+        {
+          "subjects": [
+            "支付其他与投资活动有关的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C29",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C29",
+      "terms": [
+        {
+          "subjects": [
+            "吸收投资收到的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "子公司吸收少数股东投资收到的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C30",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C30",
+      "terms": [
+        {
+          "subjects": [
+            "取得借款收到的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "发行债券收到的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C31",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C31",
+      "terms": [
+        {
+          "subjects": [
+            "收到其他与筹资活动有关的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C33",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C33",
+      "terms": [
+        {
+          "subjects": [
+        "偿还债务所支付的现金",
+        "偿还债务支付的现金"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C34",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C34",
+      "terms": [
+        {
+          "subjects": [
+            "分配股利.利润或偿付利息支付的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "子公司支付给少数股东的股利、利润"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C35",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C35",
+      "terms": [
+        {
+          "subjects": [
+            "支付其他与筹资活动有关的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "偿还租赁负债本金和利息支付的现金",
+            "支付租赁负债本金和利息的现金",
+            "支付的租赁负债本金及利息",
+            "偿还租赁负债本金支付的现金"
+          ]
+        },
+        {
+          "subjects": [
+            "支付租金",
+            "支付的租赁款"
+          ],
+          "context": "financing"
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C38",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C38",
+      "terms": [
+        {
+          "subjects": [
+            "汇率变动对现金及现金等价物的影响"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow.main.C39",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C39",
+      "terms": []
+    },
+    {
+      "id": "cash_flow.main.C41",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C41",
+      "terms": [
+        {
+          "subjects": [
+            "加：期初现金及现金等价物余额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C44",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C44",
+      "terms": [
+        {
+          "subjects": [
+            "净利润"
+          ]
+        }
+      ],
+      "operation": "attributable_profit"
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C45",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C45",
+      "terms": [
+        {
+          "subjects": [
+            "未确认的投资损失"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C46",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C46",
+      "terms": [],
+      "operation": "minority_profit"
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C47",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C47",
+      "terms": [
+        {
+          "subjects": [
+            "公允价值变动损失",
+            "公允价值变动损益",
+            "公允价值变动收益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C48",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C48",
+      "terms": [
+        {
+          "subjects": [
+            "资产减值准备",
+            "资产减值损失"
+          ]
+        },
+        {
+          "subjects": [
+            "信用减值损失",
+            "信用资产减值损失",
+            "信用减值准备"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C49",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C49",
+      "terms": [
+        {
+          "subjects": [
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧",
+            "固定资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧",
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧、投资性房地产折旧",
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧及投资性房地产折旧",
+            "固定资产和投资性房地产折旧、油气资产折耗、生产性生物资产折旧",
+            "固定资产及投资性房地产折旧、油气资产折耗、生产性生物资产折旧",
+            "固定资产折旧、投资性房地产折旧",
+            "固定资产和投资性房地产折旧",
+            "固定资产及投资性房地产折旧",
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧",
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产摊销",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产摊销"
+          ]
+        },
+        {
+          "subjects": [
+            "投资性房地产折旧",
+            "投资性房地产摊销",
+            "投资性房地产折旧及摊销",
+            "投资性房地产折旧和摊销"
+          ]
+        },
+        {
+          "subjects": [
+            "使用权资产折旧",
+            "使用权资产摊销"
+          ]
+        },
+        {
+          "subjects": [
+            "油气资产折耗"
+          ]
+        },
+        {
+          "subjects": [
+            "生产性生物资产折旧"
+          ]
+        }
+      ],
+      "preferred_terms": [
+        {
+          "subjects": [
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧",
+            "固定资产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产摊销",
+            "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产摊销"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C50",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C50",
+      "terms": [
+        {
+          "subjects": [
+            "无形资产摊销"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C51",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C51",
+      "terms": [
+        {
+          "subjects": [
+            "长期待摊费用摊销"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C52",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C52",
+      "terms": [
+        {
+          "subjects": [
+            "待摊费用减少"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C53",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C53",
+      "terms": [
+        {
+          "subjects": [
+            "预提费用增加"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C54",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C54",
+      "terms": [
+        {
+          "subjects": [
+            "处置固定资产.无形资产和其他长期资产的损失",
+            "资产处置损失"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C55",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C55",
+      "terms": [
+        {
+          "subjects": [
+            "固定资产报废损失"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C56",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C56",
+      "terms": [
+        {
+          "subjects": [
+            "财务费用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C57",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C57",
+      "terms": [
+        {
+          "subjects": [
+            "投资损失",
+            "投资收益",
+            "投资损益"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C59",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C59",
+      "terms": [
+        {
+          "subjects": [
+            "存货的减少"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C60",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C60",
+      "terms": [
+        {
+          "subjects": [
+            "经营性应收项目的减少"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C61",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C61",
+      "terms": [
+        {
+          "subjects": [
+            "经营性应付项目的增加"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C62",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C62",
+      "terms": [
+        {
+          "subjects": [
+            "增值税增加净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C63",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C63",
+      "terms": [
+        {
+          "subjects": [
+            "其他",
+            "其他不减少现金的费用、损失"
+          ]
+        },
+        {
+          "subjects": [
+            "受限资金的增加",
+            "受限资金的减少",
+            "受限货币资金的增加",
+            "受限货币资金的减少",
+            "使用受限货币资金的增加",
+            "使用受限货币资金的减少"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C64",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C64",
+      "terms": [
+        {
+          "subjects": [
+            "经营活动产生的现金流量净额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.non_cash.C66",
+      "kind": "cash_flow_supplement",
+      "subtable": "non_cash",
+      "sheet": "现金流量表",
+      "address": "C66",
+      "terms": [
+        {
+          "subjects": [
+            "债务转为资本"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.non_cash.C67",
+      "kind": "cash_flow_supplement",
+      "subtable": "non_cash",
+      "sheet": "现金流量表",
+      "address": "C67",
+      "terms": [
+        {
+          "subjects": [
+            "一年内到期的可转换公司债券"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.non_cash.C68",
+      "kind": "cash_flow_supplement",
+      "subtable": "non_cash",
+      "sheet": "现金流量表",
+      "address": "C68",
+      "terms": [
+        {
+          "subjects": [
+            "融资租入固定资产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.non_cash.C69",
+      "kind": "cash_flow_supplement",
+      "subtable": "non_cash",
+      "sheet": "现金流量表",
+      "address": "C69",
+      "terms": [
+        {
+          "subjects": [
+            "其他",
+            "使用权资产的增加",
+            "确认使用权资产的租赁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C71",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C71",
+      "terms": [
+        {
+          "subjects": [
+            "现金的期末余额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C72",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C72",
+      "terms": [
+        {
+          "subjects": [
+            "减：现金的期初余额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C73",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C73",
+      "terms": [
+        {
+          "subjects": [
+            "加：现金等价物的期末余额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C74",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C74",
+      "terms": [
+        {
+          "subjects": [
+            "减：现金等价物的期初余额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C75",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C75",
+      "terms": [
+        {
+          "subjects": [
+            "其他"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.cash_change.C76",
+      "kind": "cash_flow_supplement",
+      "subtable": "cash_change",
+      "sheet": "现金流量表",
+      "address": "C76",
+      "terms": [
+        {
+          "subjects": [
+            "现金及现金等价物净增加额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash_flow_supplement.indirect_reconciliation.C58",
+      "kind": "cash_flow_supplement",
+      "subtable": "indirect_reconciliation",
+      "sheet": "现金流量表",
+      "address": "C58",
+      "terms": [
+        {
+          "subjects": [
+            "递延所得税资产减少",
+            "递延所得税资产增加",
+            "递延所得税资产的增加"
+          ]
+        },
+        {
+          "subjects": [
+            "递延所得税负债增加",
+            "递延所得税负债减少",
+            "递延所得税负债的减少"
+          ]
+        },
+        {
+          "subjects": [
+            "递延税款贷项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance_sheet.main.C19",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C19",
+      "terms": [
+        {
+          "subjects": [
+            "流动资产合计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.C38",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C38",
+      "terms": [
+        {
+          "subjects": [
+            "非流动资产合计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.C47",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "C47",
+      "terms": [
+        {
+          "subjects": [
+            "资产总计",
+            "资产合计",
+            "资产总额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F19",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F19",
+      "terms": [
+        {
+          "subjects": [
+            "流动负债合计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F31",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F31",
+      "terms": [
+        {
+          "subjects": [
+            "非流动负债合计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F32",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F32",
+      "terms": [
+        {
+          "subjects": [
+            "负债合计",
+            "负债总计",
+            "负债总额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F44",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F44",
+      "terms": [
+        {
+          "subjects": [
+            "归属于母公司所有者权益(或股东权益)合计",
+            "归属于母公司所有者权益合计",
+            "归属于母公司股东权益合计",
+            "归属于母公司所有者权益总计",
+            "归属于母公司所有者权益(或股东权益)总计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F46",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F46",
+      "terms": [
+        {
+          "subjects": [
+            "所有者权益合计",
+            "所有者权益(或股东权益)合计",
+            "股东权益合计",
+            "所有者权益总计",
+            "股东权益总计",
+            "所有者权益(或股东权益)总计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "balance_sheet.main.F47",
+      "kind": "balance_sheet",
+      "subtable": "main",
+      "sheet": "资产负债表",
+      "address": "F47",
+      "terms": [
+        {
+          "subjects": [
+            "负债和所有者权益总计",
+            "负债和所有者权益(或股东权益)总计",
+            "负债和所有者权益合计",
+            "负债及所有者权益总计",
+            "负债及所有者权益合计",
+            "负债和股东权益总计",
+            "负债和股东权益合计",
+            "负债及股东权益总计",
+            "负债及股东权益合计",
+            "负债和所有者权益(或股东权益)合计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C16",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C16",
+      "terms": [
+        {
+          "subjects": [
+            "营业利润"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C20",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C20",
+      "terms": [
+        {
+          "subjects": [
+            "利润总额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C23",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C23",
+      "terms": [
+        {
+          "subjects": [
+            "净利润"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C28",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C28",
+      "terms": [
+        {
+          "subjects": [
+            "不能重分类进损益的其他综合收益",
+            "以后不能重分类进损益的其他综合收益"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C32",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C32",
+      "terms": [
+        {
+          "subjects": [
+            "将重分类进损益的其他综合收益",
+            "以后将重分类进损益的其他综合收益"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "income_statement.main.C39",
+      "kind": "income_statement",
+      "subtable": "main",
+      "sheet": "利润表",
+      "address": "C39",
+      "terms": [
+        {
+          "subjects": [
+            "综合收益总额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C8",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C8",
+      "terms": [
+        {
+          "subjects": [
+            "经营活动现金流入小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C13",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C13",
+      "terms": [
+        {
+          "subjects": [
+            "经营活动现金流出小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C14",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C14",
+      "terms": [
+        {
+          "subjects": [
+            "经营活动产生的现金流量净额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C21",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C21",
+      "terms": [
+        {
+          "subjects": [
+            "投资活动现金流入小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C26",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C26",
+      "terms": [
+        {
+          "subjects": [
+            "投资活动现金流出小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C27",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C27",
+      "terms": [
+        {
+          "subjects": [
+            "投资活动产生的现金流量净额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C32",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C32",
+      "terms": [
+        {
+          "subjects": [
+            "筹资活动现金流入小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C36",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C36",
+      "terms": [
+        {
+          "subjects": [
+            "筹资活动现金流出小计"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C37",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C37",
+      "terms": [
+        {
+          "subjects": [
+            "筹资活动产生的现金流量净额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C40",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C40",
+      "terms": [
+        {
+          "subjects": [
+            "现金及现金等价物净增加额"
+          ]
+        }
+      ],
+      "check_only": true
+    },
+    {
+      "id": "cash_flow.main.C42",
+      "kind": "cash_flow",
+      "subtable": "main",
+      "sheet": "现金流量表",
+      "address": "C42",
+      "terms": [
+        {
+          "subjects": [
+            "期末现金及现金等价物余额",
+            "年末现金及现金等价物余额",
+            "现金及现金等价物期末余额",
+            "现金及现金等价物年末余额"
+          ]
+        }
+      ],
+      "check_only": true
+    }
+  ],
+  "equity_rows": [
+    {
+      "row": 4,
+      "subjects": [
+        "上年年末余额",
+        "上年期末余额"
+      ]
+    },
+    {
+      "row": 5,
+      "subjects": [
+        "会计政策变更"
+      ]
+    },
+    {
+      "row": 6,
+      "subjects": [
+        "前期差错更正"
+      ]
+    },
+    {
+      "row": 7,
+      "subjects": [
+        "其他"
+      ],
+      "context": "opening"
+    },
+    {
+      "row": 8,
+      "subjects": [
+        "本年年初余额",
+        "本年期初余额",
+        "本期期初余额"
+      ]
+    },
+    {
+      "row": 9,
+      "subjects": [
+        "本年增减变动金额",
+        "本期增减变动金额"
+      ]
+    },
+    {
+      "row": 10,
+      "subjects": [
+        "综合收益总额"
+      ]
+    },
+    {
+      "row": 11,
+      "subjects": [
+        "所有者投入和减少资本"
+      ]
+    },
+    {
+      "row": 12,
+      "subjects": [
+        "所有者投入的普通股",
+        "所有者投入普通股",
+        "股东投入的普通股",
+        "股东投入普通股",
+        "所有者投入资本"
+      ]
+    },
+    {
+      "row": 13,
+      "subjects": [
+        "其他权益工具持有者投入资本",
+        "其他权益工具持有者投入的资本"
+      ]
+    },
+    {
+      "row": 14,
+      "subjects": [
+        "股份支付计入所有者权益的金额",
+        "股份支付计入所有者权益金额"
+      ]
+    },
+    {
+      "row": 15,
+      "subjects": [
+        "其他",
+        "购买少数股东股权"
+      ],
+      "context": "capital"
+    },
+    {
+      "row": 16,
+      "subjects": [
+        "利润分配"
+      ]
+    },
+    {
+      "row": 17,
+      "subjects": [
+        "提取盈余公积"
+      ]
+    },
+    {
+      "row": 18,
+      "subjects": [
+        "对所有者的分配",
+        "对所有者(或股东)的分配",
+        "对所有者(股东)的分配"
+      ]
+    },
+    {
+      "row": 19,
+      "subjects": [
+        "其他",
+        "提取一般风险准备"
+      ],
+      "context": "distribution"
+    },
+    {
+      "row": 20,
+      "subjects": [
+        "所有者权益内部结转"
+      ]
+    },
+    {
+      "row": 21,
+      "subjects": [
+        "资本公积转增资本(或股本)",
+        "资本公积转增资本"
+      ]
+    },
+    {
+      "row": 22,
+      "subjects": [
+        "盈余公积转增资本(或股本)",
+        "盈余公积转增资本"
+      ]
+    },
+    {
+      "row": 23,
+      "subjects": [
+        "盈余公积弥补亏损",
+        "弥补亏损"
+      ]
+    },
+    {
+      "row": 24,
+      "subjects": [
+        "其他",
+        "设定受益计划变动额结转留存收益",
+        "其他综合收益结转留存收益"
+      ],
+      "context": "internal"
+    },
+    {
+      "row": 25,
+      "subjects": [
+        "本年年末余额",
+        "本期期末余额",
+        "本年期末余额"
+      ]
+    }
+  ],
+  "equity_columns": {
+    "B": [
+      "实收资本(或股本)",
+      "实收资本",
+      "股本"
+    ],
+    "C": [
+      "其他权益工具/优先股"
+    ],
+    "D": [
+      "其他权益工具/永续债"
+    ],
+    "E": [
+      "其他权益工具/其他",
+      "其他权益",
+      "专项储备",
+      "一般风险准备"
+    ],
+    "F": [
+      "资本公积"
+    ],
+    "G": [
+      "库存股",
+      "库存股(减项)"
+    ],
+    "H": [
+      "其他综合收益"
+    ],
+    "I": [
+      "盈余公积"
+    ],
+    "J": [
+      "未分配利润"
+    ],
+    "K": [
+      "所有者权益合计",
+      "所有者权益(或股东权益)合计"
+    ]
+  },
+  "presentation_children": {
+    "balance_sheet": {
+      "存货": [
+        "数据资源",
+        "原材料",
+        "库存商品(产成品)",
+        "消耗性生物资产",
+        "开发产品",
+        "开发成本",
+        "库存商品",
+        "产成品"
+      ],
+      "无形资产": [
+        "数据资源"
+      ],
+      "开发支出": [
+        "数据资源"
+      ],
+      "一年内到期的非流动资产": [],
+      "一年内到期的非流动负债": [],
+      "其他流动资产": [
+        "待抵扣进项税额",
+        "待认证进项税额",
+        "增值税留抵税额",
+        "预缴税费"
+      ],
+      "其他非流动资产": [],
+      "存货及合同资产": [
+        "存货",
+        "合同资产"
+      ],
+      "存货和合同资产": [
+        "存货",
+        "合同资产"
+      ],
+      "长期应付款及租赁负债": [
+        "长期应付款",
+        "租赁负债"
+      ],
+      "长期应付款和租赁负债": [
+        "长期应付款",
+        "租赁负债"
+      ],
+      "使用权资产及其他非流动资产": [
+        "使用权资产",
+        "其他非流动资产"
+      ],
+      "其他应收款": [
+        "应收利息",
+        "应收股利"
+      ],
+      "其他应付款": [
+        "应付利息",
+        "应付股利"
+      ],
+      "使用权资产和其他非流动资产": [
+        "使用权资产",
+        "其他非流动资产"
+      ]
+    },
+    "income_statement": {
+      "营业总收入": [
+        "营业收入",
+        "利息收入",
+        "手续费及佣金收入",
+        "已赚保费",
+        "保险服务收入"
+      ],
+      "营业收入": [
+        "主营业务收入",
+        "其他业务收入",
+        "保险服务收入"
+      ],
+      "营业成本": [
+        "主营业务成本",
+        "其他业务成本"
+      ],
+      "投资收益": [
+        "以摊余成本计量的金融资产终止确认收益",
+        "对联营企业和合营企业的投资收益"
+      ],
+      "财务费用": [
+        "利息费用",
+        "利息支出",
+        "利息收入",
+        "汇兑损失",
+        "汇兑净损失",
+        "其他"
+      ],
+      "财务收入": [
+        "利息费用",
+        "利息支出",
+        "利息收入",
+        "汇兑损失",
+        "汇兑净损失",
+        "其他"
+      ],
+      "财务净收入": [
+        "利息费用",
+        "利息支出",
+        "利息收入",
+        "汇兑损失",
+        "汇兑净损失",
+        "其他"
+      ],
+      "财务收益": [
+        "利息费用",
+        "利息支出",
+        "利息收入",
+        "汇兑损失",
+        "汇兑净损失",
+        "其他"
+      ]
+    },
+    "cash_flow": {
+      "吸收投资收到的现金": [
+        "子公司吸收少数股东投资收到的现金"
+      ],
+      "分配股利、利润或偿付利息支付的现金": [
+        "子公司支付给少数股东的股利、利润"
+      ]
+    },
+    "cash_flow_supplement": {
+      "固定资产折旧、油气资产折耗、生产性生物资产折旧": [
+        "固定资产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧"
+      ],
+      "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧": [
+        "固定资产折旧",
+        "投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧"
+      ],
+      "固定资产折旧、油气资产折耗、生产性生物资产折旧、投资性房地产折旧": [
+        "固定资产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "投资性房地产折旧"
+      ],
+      "固定资产折旧、油气资产折耗、生产性生物资产折旧及投资性房地产折旧": [
+        "固定资产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "投资性房地产折旧"
+      ],
+      "固定资产和投资性房地产折旧、油气资产折耗、生产性生物资产折旧": [
+        "固定资产和投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧"
+      ],
+      "固定资产及投资性房地产折旧、油气资产折耗、生产性生物资产折旧": [
+        "固定资产及投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧"
+      ],
+      "固定资产折旧、投资性房地产折旧": [
+        "固定资产折旧",
+        "投资性房地产折旧"
+      ],
+      "固定资产和投资性房地产折旧": [
+        "固定资产和投资性房地产折旧"
+      ],
+      "固定资产及投资性房地产折旧": [
+        "固定资产及投资性房地产折旧"
+      ],
+      "固定资产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧": [
+        "固定资产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ],
+      "固定资产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧": [
+        "固定资产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ],
+      "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产折旧": [
+        "固定资产折旧",
+        "投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ],
+      "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产折旧": [
+        "固定资产折旧",
+        "投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ],
+      "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧及使用权资产摊销": [
+        "固定资产折旧",
+        "投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ],
+      "固定资产折旧、投资性房地产折旧、油气资产折耗、生产性生物资产折旧、使用权资产摊销": [
+        "固定资产折旧",
+        "投资性房地产折旧",
+        "油气资产折耗",
+        "生产性生物资产折旧",
+        "使用权资产折旧",
+        "使用权资产摊销"
+      ]
+    }
+  },
+  "unmapped_hints": {
+    "应收工程款": "原表名称未区分无条件应收账款与附条件合同资产；需原文提供对应科目或拆分金额，不能仅按工程款名称决定。",
+    "数据资源": "数据资源可属于存货、无形资产或开发支出；需同列相邻父项或明确类别名称。",
+    "合同成本": "合同取得成本与合同履约成本的列报不同；需要原文区分成本性质及流动性。",
+    "其他资产": "源表未区分流动和非流动资产，不能用名称推定期限。",
+    "其他负债": "源表未区分流动和非流动负债，不能用名称推定期限。"
+  },
+  "combined_items": [
+    {
+      "subjects": [
+        "应收票据及应收账款",
+        "应收票据和应收账款",
+        "应收账款及应收票据"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "应收票据"
+          ],
+          "address": "C8"
+        },
+        {
+          "subjects": [
+            "应收账款"
+          ],
+          "address": "C9"
+        }
+      ]
+    },
+    {
+      "subjects": [
+        "应付票据及应付账款",
+        "应付票据和应付账款",
+        "应付账款及应付票据"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "应付票据"
+          ],
+          "address": "F8"
+        },
+        {
+          "subjects": [
+            "应付账款"
+          ],
+          "address": "F9"
+        }
+      ]
+    },
+    {
+      "subjects": [
+        "应收账款及合同资产",
+        "应收账款和合同资产"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "应收账款"
+          ],
+          "address": "C9"
+        },
+        {
+          "subjects": [
+            "合同资产"
+          ],
+          "address": "C14"
+        }
+      ],
+      "classification": "current_asset"
+    },
+    {
+      "subjects": [
+        "固定资产及在建工程",
+        "固定资产和在建工程"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "固定资产"
+          ],
+          "address": "C26"
+        },
+        {
+          "subjects": [
+            "在建工程"
+          ],
+          "address": "C27"
+        }
+      ],
+      "classification": "noncurrent_asset"
+    },
+    {
+      "subjects": [
+        "在建工程及工程物资",
+        "在建工程和工程物资"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "在建工程"
+          ],
+          "address": "C27"
+        },
+        {
+          "subjects": [
+            "工程物资"
+          ],
+          "address": "C28"
+        }
+      ],
+      "classification": "noncurrent_asset"
+    },
+    {
+      "subjects": [
+        "长期应付款及专项应付款",
+        "长期应付款和专项应付款"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "长期应付款"
+          ],
+          "address": "F25"
+        },
+        {
+          "subjects": [
+            "专项应付款"
+          ],
+          "address": "F26"
+        }
+      ],
+      "classification": "noncurrent_liability"
+    },
+    {
+      "subjects": [
+        "应收利息及应收股利",
+        "应收利息和应收股利"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "应收利息"
+          ],
+          "address": "C11"
+        },
+        {
+          "subjects": [
+            "应收股利"
+          ],
+          "address": "C12"
+        }
+      ],
+      "classification": "current_asset"
+    },
+    {
+      "subjects": [
+        "应付利息及应付股利",
+        "应付利息和应付股利"
+      ],
+      "components": [
+        {
+          "subjects": [
+            "应付利息"
+          ],
+          "address": "F13"
+        },
+        {
+          "subjects": [
+            "应付股利"
+          ],
+          "address": "F14"
+        }
+      ],
+      "classification": "current_liability"
+    }
+  ],
+  "explicit_detail_children": {
+    "balance_sheet": {
+      "固定资产": [
+        "固定资产清理"
+      ],
+      "在建工程": [
+        "工程物资"
+      ],
+      "长期应付款": [
+        "专项应付款"
+      ]
+    }
+  }
+}
